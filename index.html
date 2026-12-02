@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Member Survey | Koda CrossFit Iron View</title>
+<meta name="description" content="Koda CrossFit Iron View's year-end member survey. Two minutes if you just tap, and you can sign it or stay anonymous.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0C1A2B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Member Survey | Koda CrossFit Iron View">
+<meta property="og:description" content="Tell us what's working, what isn't, and what you want to see in 2027. Two minutes if you just tap.">
+<meta property="og:image" content="https://koda-crossfit.github.io/member-survey/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Look copied from kodacrossfitironview.com: Bebas Neue headings, Montserrat text,
+     navy #0C1A2B, gold #CFB987, light gray page with white cards, 8px buttons. */
+  :root{
+    --navy:#0C1A2B; --navy-700:#1A2C42; --slate:#536779; --gold:#CFB987; --gold-ink:#7A6535; --teal:#02AFAD;
+    --page:#EDEDED; --card:#FFFFFF; --ink:#0C1A2B; --text:#27323F; --muted:#5B6672;
+    --line:#D3D9DF; --edge:#A9B3BE; --soft:#F3F4F6;
+    --danger:#B42318; --danger-bg:#FEF3F2;
+    --shadow:0 1px 2px rgba(12,26,43,.06),0 10px 28px rgba(12,26,43,.07);
+    --btn-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 16px -6px rgba(0,0,0,.28);
+    --display:'Bebas Neue','Arial Narrow',Impact,sans-serif;
+    --body:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--page);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+    display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  button,input,textarea{font:inherit;color:inherit}
+  button{-webkit-appearance:none;appearance:none;background:none;border:0;cursor:pointer;touch-action:manipulation}
+  [hidden]{display:none!important}
+  :focus-visible{outline:3px solid rgba(2,175,173,.6);outline-offset:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:820px}
+  .kx{fill:currentColor;display:block}
+
+  /* ---- top bar ---- */
+  .top{background:var(--navy);color:#fff}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:14px;letter-spacing:-.02em}
+  .brand .kx{height:20px;width:auto}
+  .top-note{font-size:13px;font-weight:500;color:rgba(255,255,255,.7)}
+
+  /* ---- hero ---- */
+  .hero{position:relative;overflow:hidden;color:#fff;text-align:center;
+    background:linear-gradient(180deg,#0C1A2B 0%,#22364C 62%,#3B5066 100%)}
+  .hero .mark-bg{position:absolute;right:-90px;bottom:-70px;width:560px;height:auto;color:#fff;opacity:.045;pointer-events:none}
+  .hero .wrap{position:relative;padding-top:44px;padding-bottom:56px}
+  .badge{width:132px;height:132px;margin:0 auto 18px;display:block;color:#fff}
+  .badge text{font-family:var(--display);font-size:17px;fill:currentColor}
+  .badge path{fill:currentColor}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,9vw,76px);line-height:1;letter-spacing:-.02em;margin:8px 0 14px}
+  .lead{max-width:600px;margin:0 auto;font-size:clamp(17px,2.4vw,20px);font-weight:500;line-height:1.4;letter-spacing:-.02em;color:#E8ECF0}
+  .facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 28px}
+  .facts li{font-size:14px;font-weight:500;color:#E8ECF0;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px}
+  .facts b{color:#fff;font-weight:700}
+
+  /* ---- buttons ---- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 24px;
+    border-radius:8px;font-weight:600;font-size:16px;letter-spacing:-.01em;text-decoration:none;transition:transform .12s,background .12s,box-shadow .12s}
+  .btn:active{transform:translateY(1px)}
+  .btn-light{background:#fff;color:var(--navy);box-shadow:var(--btn-shadow)}
+  .btn-navy{background:var(--navy);color:#fff;box-shadow:var(--btn-shadow)}
+  .btn-outline{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .linkbtn{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+
+  /* ---- sticky step nav ---- */
+  .steps{position:sticky;top:0;z-index:40;background:rgba(12,26,43,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .steps .wrap{display:flex;align-items:center;justify-content:center;gap:6px;height:54px}
+  .step{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 7px;border-radius:999px;white-space:nowrap;
+    color:rgba(255,255,255,.74);font-size:13px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+  .step b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700}
+  .step.past b{background:var(--gold);color:var(--navy)}
+  .step.on{background:#fff;color:var(--navy)}
+  .step.on b{background:var(--navy);color:#fff}
+  .steps .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);transition:width .2s}
+
+  /* ---- form ---- */
+  main{padding:26px 0 42px}
+  .note{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:16px;
+    box-shadow:var(--shadow);font-size:15px}
+  .note b{color:var(--ink)}
+  .note.alt{background:#FFF8E6;box-shadow:inset 0 0 0 1px #EBD9A7}
+  .note.test{background:var(--danger-bg);box-shadow:inset 0 0 0 1px #F3C1BC;color:#7A271A;font-weight:600}
+  .note .linkbtn{margin-left:auto;white-space:nowrap;padding:0}
+
+  .sec{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:34px 36px 38px;margin-bottom:18px;scroll-margin-top:70px}
+  .sec-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:6px}
+  .sec-n{font-family:var(--display);font-size:46px;line-height:.92;color:var(--gold)}
+  .sec-head h2{font-family:var(--display);font-weight:400;font-size:44px;line-height:.95;letter-spacing:-.02em;color:#000}
+  .sec-head p{color:var(--muted);font-size:15px;margin-top:5px}
+
+  .q{margin-top:30px;scroll-margin-top:84px}
+  .q-label{display:block;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+  .q-err{display:none;margin-top:10px;font-size:14px;font-weight:600;color:var(--danger)}
+  .q.bad .q-err{display:block}
+  .q-hint{font-size:14px;color:var(--muted);margin-top:4px}
+  .q-label + .q-body,.q-hint + .q-body{margin-top:14px}
+  .req{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold-ink);background:#F6F0DF;border-radius:4px;padding:2px 7px}
+  .q.bad .q-label{color:var(--danger)}
+  .q.bad .scale button{border-color:#E8A9A2}
+
+  /* number scales */
+  .scale{display:flex;gap:8px}
+  .scale button{flex:1 1 0;min-width:0;height:58px;border-radius:8px;border:1.5px solid var(--line);background:#fff;
+    font-family:var(--display);font-size:30px;line-height:1;color:var(--ink);padding-top:3px;transition:background .12s,border-color .12s,color .12s}
+  .scale.nps{gap:5px}
+  .scale.nps button{height:50px;font-size:24px}
+  .scale button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* area ratings */
+  .areas{border-top:1px solid var(--soft)}
+  .area{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--soft)}
+  .area-l{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
+  .area-l small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+  .dots{display:flex;gap:6px;flex:none}
+  .dots button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink);
+    transition:background .12s,border-color .12s,color .12s}
+  .dots button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips.cols{display:grid;grid-template-columns:1fr 1fr}
+  .chip{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);
+    background:#fff;text-align:left;font-size:15px;font-weight:500;line-height:1.25;color:var(--ink);transition:background .12s,border-color .12s,color .12s,opacity .12s}
+  .chip .tick{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--edge);display:grid;place-items:center;transition:background .12s,border-color .12s}
+  .chip .tick.round{border-radius:50%}
+  .chip .tick::after{content:"";width:9px;height:5px;border-left:2px solid transparent;border-bottom:2px solid transparent;transform:translateY(-1px) rotate(-45deg)}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip[aria-pressed="true"] .tick{background:var(--gold);border-color:var(--gold)}
+  .chip[aria-pressed="true"] .tick::after{border-color:var(--navy)}
+  .chip.dim{opacity:.42}
+  .chip small{display:block;font-size:12.5px;font-weight:400;opacity:.75}
+  .plus{flex:none;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1}
+  @media (hover:hover){
+    .chip:not([aria-pressed="true"]):hover,.scale button:not([aria-pressed="true"]):hover,.dots button:not([aria-pressed="true"]):hover{border-color:var(--navy)}
+    .btn-navy:hover{background:var(--navy-700)} .btn-light:hover,.btn-outline:hover{background:#F2F4F6}
+    .cell:not([aria-pressed="true"]):hover{border-color:var(--navy);background:#fff}
+  }
+
+  /* text fields */
+  .in,textarea{display:block;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font-size:16px;color:var(--ink);line-height:1.45}
+  textarea{min-height:76px;resize:vertical;overflow:hidden}
+  .in:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(12,26,43,.12)}
+  .in::placeholder,textarea::placeholder{color:#8A94A0}
+  .in.bad{border-color:var(--danger)}
+  .field label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .field label span{font-weight:400;color:var(--muted)}
+  .reveal{margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* coaches */
+  .coach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .coach-grid .chip{padding:10px 12px;font-size:15px}
+  .count{font-size:14px;font-weight:600;color:var(--gold-ink);margin-top:10px;min-height:21px}
+  .count.flash{animation:flash .7s}
+  @keyframes flash{0%,60%{color:var(--danger)}100%{color:var(--gold-ink)}}
+  .cpanel{grid-column:1/-1;background:var(--soft);border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px 16px}
+  .cpanel label{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+  .cpanel textarea{min-height:68px}
+
+  /* programs + times */
+  .prog{border:1.5px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin-bottom:12px;background:#fff}
+  .prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .prog-head h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.01em;color:#000}
+  .prog .field{margin-top:12px}
+  .prog-hint{font-size:14px;color:var(--muted);margin:8px 0 12px}
+  .bands{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+  .band{position:relative;border:1.5px solid var(--line);border-radius:8px;padding:8px 6px 7px;text-align:center;background:#fff;transition:background .12s,border-color .12s,color .12s}
+  .band-l{display:block;font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
+  .band-r{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+  .band[aria-selected="true"]{background:var(--navy);border-color:var(--navy)}
+  .band[aria-selected="true"] .band-l{color:#fff}
+  .band[aria-selected="true"] .band-r{color:rgba(255,255,255,.75)}
+  .band-n{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--navy);
+    font-size:12px;font-weight:700;line-height:20px;box-shadow:0 0 0 2px #fff}
+  .tgrid{display:grid;grid-template-columns:70px repeat(7,1fr);gap:4px;align-items:center}
+  .tg-day{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);padding-bottom:2px}
+  .tg-time{font-size:12.5px;color:var(--muted);text-align:right;padding-right:8px;white-space:nowrap}
+  .tg-time.hour{font-weight:700;color:var(--ink)}
+  .cell{height:40px;border-radius:6px;border:1.5px solid var(--line);background:var(--soft);display:grid;place-items:center;transition:background .1s,border-color .1s}
+  .cell::after{content:"";width:11px;height:6px;border-left:2.5px solid transparent;border-bottom:2.5px solid transparent;transform:translateY(-1px) rotate(-45deg)}
+  .cell[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+  .cell[aria-pressed="true"]::after{border-color:var(--gold)}
+  .picks{margin-top:12px}
+  .picks-empty{font-size:13.5px;color:var(--muted)}
+  .picks-l{display:block;font-size:13.5px;font-weight:600;color:var(--gold-ink);margin-bottom:6px}
+  .pick-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .pick{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 8px 5px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+  .pick .x{font-size:15px;line-height:1;color:var(--muted)}
+  .picker{border:1.5px dashed var(--edge);border-radius:12px;padding:16px 18px 18px;background:#FAFBFC}
+  .picker-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .picker-head span{font-size:15px;font-weight:600;color:var(--ink)}
+  .add{width:100%;border:1.5px dashed var(--edge);border-radius:12px;padding:14px;font-size:15px;font-weight:600;color:var(--ink);background:#FAFBFC;
+    display:flex;align-items:center;justify-content:center;gap:10px}
+
+  /* finish */
+  .who{background:var(--soft);border-radius:12px;padding:20px}
+  .submit-row{display:flex;gap:10px;margin-top:16px}
+  .submit-row .btn{flex:1 1 0}
+  .fine{font-size:13.5px;color:var(--muted);margin-top:12px}
+  .err{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--danger-bg);color:#7A271A;font-size:14.5px;font-weight:600;
+    box-shadow:inset 0 0 0 1px #F3C1BC}
+  .err.show{display:block}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+  /* thank you */
+  .done{padding:56px 0 64px;scroll-margin-top:20px}
+  .done-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:48px 32px 44px;text-align:center}
+  .done-card .ok{width:64px;height:64px;border-radius:50%;background:var(--navy);margin:0 auto 18px;display:grid;place-items:center}
+  .done-card .ok::after{content:"";width:24px;height:12px;border-left:4px solid var(--gold);border-bottom:4px solid var(--gold);transform:translateY(-3px) rotate(-45deg)}
+  .done-card h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,8vw,64px);line-height:1;letter-spacing:-.02em;color:#000}
+  .done-card p{max-width:520px;margin:12px auto 0;font-size:17px}
+  .done-card .how{font-size:14.5px;color:var(--muted)}
+  .done-card .btn{margin-top:26px}
+  .done-card .again{display:block;margin:14px auto 0}
+
+  /* footer */
+  footer{background:var(--navy);color:rgba(255,255,255,.72);margin-top:auto;padding:30px 0 34px;font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+  footer .brand{color:#fff}
+  footer a{color:#fff}
+
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .top .wrap{height:54px}
+    .top-note{display:none}
+    .hero .wrap{padding-top:32px;padding-bottom:42px}
+    .badge{width:112px;height:112px}
+    .steps .wrap{justify-content:space-between;gap:4px}
+    .step{padding:0 7px}
+    .step span{display:none}
+    .step.on{padding:0 14px 0 7px}
+    .step.on span{display:inline}
+    main{padding-top:16px}
+    .sec{padding:24px 16px 26px;border-radius:12px}
+    .sec-n{font-size:38px}
+    .sec-head{gap:12px}
+    .sec-head h2{font-size:36px}
+    .q{margin-top:26px}
+    .q-label{font-size:17px}
+    .scale{gap:6px}
+    .scale.nps{gap:3px}
+    .scale.nps button{height:46px;font-size:20px;border-radius:6px}
+    .area-l{font-size:14.5px}
+    .dots{gap:5px}
+    .dots button{width:36px;height:36px}
+    .chips.cols{grid-template-columns:1fr}
+    .coach-grid{grid-template-columns:repeat(2,1fr)}
+    .coach-grid .chip{padding:10px;font-size:14px;gap:8px}
+    .grid2{grid-template-columns:1fr}
+    .prog{padding:16px 12px 14px}
+    .band{padding:8px 2px 7px}
+    .band-l{font-size:13px}
+    .band-r{font-size:10.5px}
+    .tgrid{grid-template-columns:60px repeat(7,1fr);gap:3px}
+    .tg-day{font-size:11.5px}
+    .tg-time{font-size:11.5px;padding-right:5px}
+    .picker{padding:14px 12px 16px}
+    .who{padding:16px 14px}
+    .submit-row{flex-direction:column}
+    .done-card{padding:38px 18px 34px}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kx" viewBox="0 0 1961 1078"><path d="M0 0h316l539 539-539 539H0l539-539zM566 0h316l381 381 382-381h316l-540 539 540 539h-316l-382-381-381 381H566l540-539z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg class="kx" viewBox="0 0 1961 1078" aria-hidden="true"><use href="#kx"/></svg><span>KODA CROSSFIT IRON VIEW</span></div>
+    <span class="top-note">2026 Member Survey</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="kx mark-bg" viewBox="0 0 1961 1078" aria-hidden="true"><use href="#kx"/></svg>
+  <div class="wrap">
+    <svg class="badge" viewBox="0 0 200 200" role="img" aria-label="Koda means friend">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="6"/>
+      <circle cx="100" cy="100" r="59" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <g id="badgeRing" text-anchor="middle"></g>
+      <use href="#kx" x="68" y="82.4" width="64" height="35.2" fill="currentColor"/>
+    </svg>
+    <p class="kicker">Year-end check-in</p>
+    <h1>2026 Member Survey</h1>
+    <p class="lead">Koda means friend, and friends are honest with each other. Tell us what's working, what isn't, and what you want to see in 2027.</p>
+    <ul class="facts">
+      <li><b>2 minutes</b> if you just tap</li>
+      <li><b>1 required</b> question</li>
+      <li><b>Anonymous</b> if you want</li>
+    </ul>
+    <a class="btn btn-light" href="#s1">Start the survey</a>
+  </div>
+</section>
+
+<nav class="steps" id="steps" aria-label="Survey sections">
+  <div class="wrap">
+    <a class="step on" href="#s1"><b>1</b><span>Experience</span></a>
+    <a class="step" href="#s2"><b>2</b><span>Facility</span></a>
+    <a class="step" href="#s3"><b>3</b><span>Coaching</span></a>
+    <a class="step" href="#s4"><b>4</b><span>Classes</span></a>
+    <a class="step" href="#s5"><b>5</b><span>Finish</span></a>
+  </div>
+  <div class="bar" id="bar"></div>
+</nav>
+
+<main id="form">
+  <div class="wrap narrow">
+    <noscript><div class="note test">This survey needs JavaScript. Turn it on in your browser, or email kodaironview@gmail.com and we'll send the questions.</div></noscript>
+    <div class="note test" id="testNote" hidden>Test mode. This response is marked as a test and can be cleared.</div>
+    <div class="note alt" id="previewNote" hidden>Preview. Nothing on this copy is sent.</div>
+    <div class="note alt" id="restoreNote" hidden><span>We kept the answers you already gave.</span><button type="button" class="linkbtn" id="startOver">Start over</button></div>
+    <div class="note"><span><b>Only the first question is required.</b> Skip anything you like, write as little or as much as you want, and jump to Finish whenever you're done.</span></div>
+
+    <!-- 01 -->
+    <section class="sec" id="s1">
+      <div class="sec-head"><span class="sec-n">01</span><div><h2>Your Experience</h2><p>The big picture first.</p></div></div>
+
+      <div class="q" id="q-sat">
+        <div class="q-label" id="l-sat">How satisfied are you with your overall experience at Koda? <span class="req">Required</span></div>
+        <div class="q-body">
+          <div class="scale" id="sat" role="group" aria-labelledby="l-sat"></div>
+          <div class="ends"><span>1 = Not satisfied</span><span>5 = Extremely satisfied</span></div>
+          <p class="q-err">Pick a number here and you're good to submit. It's the only required question.</p>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label" id="l-nps">How likely are you to recommend Koda to a friend?</div>
+        <div class="q-body">
+          <div class="scale nps" id="nps" role="group" aria-labelledby="l-nps"></div>
+          <div class="ends"><span>0 = Not likely</span><span>10 = Extremely likely</span></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label" id="l-areas">How are we doing in each area?</div>
+        <div class="q-hint">1 = needs work, 5 = excellent. Skip any you can't speak to.</div>
+        <div class="q-body areas" id="areas"></div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="favorite">What has been your favorite part of your experience at Koda?</label>
+        <div class="q-body"><textarea id="favorite" rows="2" maxlength="2000"></textarea></div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="doesWell">What is one thing you feel Koda does exceptionally well?</label>
+        <div class="q-body"><textarea id="doesWell" rows="2" maxlength="2000"></textarea></div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="changeOne">If you could change one thing about Koda, what would it be?</label>
+        <div class="q-body"><textarea id="changeOne" rows="2" maxlength="2000"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="sec" id="s2">
+      <div class="sec-head"><span class="sec-n">02</span><div><h2>Equipment + Facility</h2><p>Where should we spend money on the space?</p></div></div>
+
+      <div class="q">
+        <label class="q-label" for="equipment">Which piece of equipment would you MOST like Koda to get or upgrade?</label>
+        <div class="q-body"><input class="in" id="equipment" type="text" maxlength="300" placeholder="The one thing at the top of your list"></div>
+      </div>
+
+      <div class="q">
+        <div class="q-label" id="l-fac">What facility improvements would you most like to see around the gym?</div>
+        <div class="q-hint">Tap any that apply, then add detail if you'd like.</div>
+        <div class="q-body">
+          <div class="chips" id="facility" role="group" aria-labelledby="l-fac"></div>
+          <div class="reveal field"><label for="facilityNotes">Details or other ideas <span>(optional)</span></label><textarea id="facilityNotes" rows="2" maxlength="2000"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="sec" id="s3">
+      <div class="sec-head"><span class="sec-n">03</span><div><h2>Coaching + Class Experience</h2><p>Your answers here go straight to Kevin and help our coaches grow.</p></div></div>
+
+      <div class="q">
+        <div class="q-label" id="l-asp">Which aspects of coaching matter most to you?</div>
+        <div class="q-hint">Check all that apply.</div>
+        <div class="q-body">
+          <div class="chips cols" id="aspects" role="group" aria-labelledby="l-asp"></div>
+          <div class="reveal field" id="aspectOtherBox" hidden><label for="aspectOther">What else matters to you?</label><input class="in" id="aspectOther" type="text" maxlength="200"></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label" id="l-top">Who are the top 3 to 5 coaches at the gym?</div>
+        <div class="q-hint">Tap up to 5 names.</div>
+        <div class="q-body">
+          <div class="coach-grid" id="topGrid" role="group" aria-labelledby="l-top"></div>
+          <div class="count" id="topCount" aria-live="polite"></div>
+          <div class="reveal field" id="topWhyBox" hidden><label for="topWhy">What do you like about these coaches? <span>(optional)</span></label><textarea id="topWhy" rows="2" maxlength="2000"></textarea></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label" id="l-imp">Which coaches need the most improvement?</div>
+        <div class="q-hint">Tap a name and a box opens for specific feedback. Honest and constructive is the goal.</div>
+        <div class="q-body">
+          <div class="coach-grid" id="improveGrid" role="group" aria-labelledby="l-imp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="sec" id="s4">
+      <div class="sec-head"><span class="sec-n">04</span><div><h2>Classes + Programs</h2><p>What should we add to the schedule?</p></div></div>
+
+      <div class="q">
+        <div class="q-label" id="l-prog">What programs or additional class times would you like to see added?</div>
+        <div class="q-hint">Pick a program, then tap the days and times you want. Add as many programs as you like.</div>
+        <div class="q-body">
+          <div id="progList"></div>
+          <div class="picker" id="progPicker">
+            <div class="picker-head"><span id="progPickerLabel">Pick a program</span><button type="button" class="linkbtn" id="progCancel" hidden>Cancel</button></div>
+            <div class="chips" id="progChips" role="group" aria-labelledby="progPickerLabel"></div>
+          </div>
+          <button type="button" class="add" id="progAdd" hidden><span class="plus" aria-hidden="true">+</span>Add another program</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="scheduleNotes">Anything else about classes or the schedule?</label>
+        <div class="q-body"><textarea id="scheduleNotes" rows="2" maxlength="2000"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="sec" id="s5">
+      <div class="sec-head"><span class="sec-n">05</span><div><h2>Finish</h2><p>A little about you, then send it.</p></div></div>
+
+      <div class="q">
+        <div class="q-label" id="l-ten">How long have you been a member?</div>
+        <div class="q-body"><div class="chips" id="tenure" role="group" aria-labelledby="l-ten"></div></div>
+      </div>
+
+      <div class="q">
+        <div class="q-label" id="l-att">Which classes do you usually take?</div>
+        <div class="q-hint">Tap all that apply.</div>
+        <div class="q-body"><div class="chips" id="attends" role="group" aria-labelledby="l-att"></div></div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="anything">Anything else you want us to know?</label>
+        <div class="q-body"><textarea id="anything" rows="2" maxlength="3000"></textarea></div>
+      </div>
+
+      <div class="q" id="q-who">
+        <div class="q-label">Sign it, or stay anonymous</div>
+        <div class="q-hint">Your name helps us follow up with you. Leave it off if you'd rather.</div>
+        <div class="q-body who">
+          <div class="grid2">
+            <div class="field"><label for="fName">Name</label><input class="in" id="fName" type="text" autocomplete="name" maxlength="120"></div>
+            <div class="field"><label for="fEmail">Email <span>(optional)</span></label><input class="in" id="fEmail" type="email" autocomplete="email" inputmode="email" maxlength="160"></div>
+          </div>
+          <input class="hp" id="hp" type="text" name="kms_leave_blank" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="submit-row">
+            <button type="button" class="btn btn-navy" id="btnSubmit">Submit my survey</button>
+            <button type="button" class="btn btn-outline" id="btnAnon">Submit anonymously</button>
+          </div>
+          <div class="err" id="err" role="alert"></div>
+          <p class="fine">Submitting anonymously leaves your name and email off, even if you typed them above.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="done" id="done" hidden tabindex="-1">
+  <div class="wrap narrow">
+    <div class="done-card">
+      <div class="ok" aria-hidden="true"></div>
+      <h2 id="doneTitle">Thank you</h2>
+      <p>Your survey is in. Every answer goes straight to Kevin and shapes what we work on in 2027.</p>
+      <p class="how" id="doneHow"></p>
+      <a class="btn btn-navy" href="https://www.kodacrossfitironview.com/">Back to the Koda website</a>
+      <button type="button" class="linkbtn again" id="again">Start a new response on this device</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg class="kx" viewBox="0 0 1961 1078" aria-hidden="true"><use href="#kx"/></svg><span>KODA CROSSFIT IRON VIEW</span></div>
+    <p>740 S Pierce Ave #5, Louisville, CO 80027 · Questions? <a href="mailto:kodaironview@gmail.com">kodaironview@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+var API = 'https://script.google.com/macros/s/AKfycbyk14st_Ix70GM0T2I8aKRU9HRBlotk_Up-Ikh5MHxYuUdDj4xIvj36r8lvQh15gPvm/exec';
+var LOCAL = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+var QS; try { QS = new URLSearchParams(location.search); } catch (e) { QS = { get: function(){ return null; } }; }
+// A local copy never posts unless ?live=1 is added. ?test=1 marks a response as a test
+// (the backend's keyed "clearTests" admin action removes those rows; see README).
+var PREVIEW = LOCAL && QS.get('live') !== '1';
+var TEST = QS.get('test') === '1';
+if (LOCAL && QS.get('api')) API = QS.get('api');
+var STORE = 'koda-member-survey-2026';
+
+/* ---------- the questions' options (edit here) ---------- */
+// Coaches as listed on kodacrossfitironview.com/Staff, A to Z.
+var COACHES = ['Andy Angstrom','Casey Skram','Catherine Lasak','Dani Sakala','Elissa Morello','Emily Boyich','Emily Coyle',
+  'Greg Strootman','Isabelle Sneller','Jamie Primakow','Jessica Snapp','Kaylie Bradley','Kevin Schuetz','Kristin Carpenter',
+  'Kylie Eynon','Maggie Kerrigan','Nate Roy','Riley McNamara','Roxanne Lear','Sarah Coleman','Scott Sneller','Tracey Moore',
+  'Tyler Adams','William Bradley'];
+var MAX_TOP = 5;
+var AREAS = [
+  {k:'programming', label:'Programming', sub:'The workouts'},
+  {k:'coaching', label:'Coaching'},
+  {k:'community', label:'Community'},
+  {k:'classTimes', label:'Class times'},
+  {k:'equipment', label:'Equipment'},
+  {k:'cleanliness', label:'Cleanliness'},
+  {k:'communication', label:'Communication', sub:'Emails, app, social'},
+  {k:'value', label:'Value for the price'}
+];
+var FACILITY = ['Bathrooms & showers','Heating & cooling','Cleanliness','Layout & floor space','Storage & cubbies',
+  'Sound system','Outdoor area','Lobby & hangout space','Lighting','Parking'];
+var ASPECTS = ['Clear instruction and demonstrations','Safety and injury prevention','Personalized cues/corrections',
+  'Motivation and energy','Technical knowledge','Class structure and flow','Accountability and encouragement',
+  'Creating a fun and entertaining environment','Other'];
+var PROGRAMS = [
+  {v:'CrossFit'}, {v:'Hyrox'}, {v:"Women's"},
+  {v:'Olympic Lifting (Kratos)', label:'Olympic Lifting', sub:'Kratos'},
+  {v:'KodaShred (Functional Bodybuilding)', label:'KodaShred', sub:'Functional bodybuilding'},
+  {v:'Gymnastics'},
+  {v:'Longevity (older athletes)', label:'Longevity', sub:'Older athletes'},
+  {v:'Competitor Class'},
+  {v:'Other', sub:'Tell us what'}
+];
+var TENURE = ['Less than 6 months','6 to 12 months','1 to 2 years','2 to 3 years','More than 3 years'];
+var ATTENDS = ['CrossFit','Hyrox',"Women's Strength",'KodaFit','Kratos (Olympic lifting)','Competitor','Kids / Teens (my kids)','Open Gym'];
+var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DAY_FULL = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+// 5:00 AM to 7:00 PM, every 30 minutes (29 times).
+var TIMES = (function(){
+  var out = [];
+  for (var m = 5*60; m <= 19*60; m += 30){
+    var h = Math.floor(m/60), mm = m % 60, h12 = h % 12 === 0 ? 12 : h % 12;
+    out.push(h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + (h < 12 ? 'AM' : 'PM'));
+  }
+  return out;
+})();
+var BANDS = [
+  {k:'early',     label:'Early',     range:'5–7:30 AM',  from:0,  to:5},
+  {k:'morning',   label:'Morning',   range:'8–11:30 AM', from:6,  to:13},
+  {k:'afternoon', label:'Afternoon', range:'12–3:30 PM', from:14, to:21},
+  {k:'evening',   label:'Evening',   range:'4–7 PM',     from:22, to:28}
+];
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
+function first(name){ return String(name).split(' ')[0]; }
+function grow(t){ t.style.height = 'auto'; if (t.scrollHeight) t.style.height = (t.scrollHeight + 3) + 'px'; }
+function newId(){
+  var a;
+  try { a = crypto.randomUUID(); }
+  catch (e) { a = 'r' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); }
+  return a;
+}
+function blank(){
+  return { rid:newId(), sat:null, nps:null, areas:{}, favorite:'', doesWell:'', changeOne:'', equipment:'', facility:[], facilityNotes:'',
+    aspects:[], aspectOther:'', top:[], topWhy:'', improve:{}, programs:[], scheduleNotes:'', tenure:'', attends:[], anything:'', name:'', email:'' };
+}
+function hasAnswers(s){
+  return s.sat != null || s.nps != null || Object.keys(s.areas).length > 0 || s.facility.length > 0 || s.aspects.length > 0 || s.top.length > 0 ||
+    Object.keys(s.improve).length > 0 || s.programs.length > 0 || s.attends.length > 0 || !!s.tenure ||
+    ['favorite','doesWell','changeOne','equipment','facilityNotes','topWhy','scheduleNotes','anything','name','email'].some(function(k){ return !!String(s[k] || '').trim(); });
+}
+
+/* ---------- state (kept for this tab only, so a refresh doesn't lose answers) ---------- */
+var state = blank(), restored = false;
+try {
+  var raw = sessionStorage.getItem(STORE);
+  if (raw){
+    var old = JSON.parse(raw), base = blank();
+    if (old && typeof old === 'object' && typeof old.rid === 'string'){
+      Object.keys(base).forEach(function(k){ if (has(old, k) && typeof old[k] === typeof base[k] || (has(old, k) && base[k] === null)) base[k] = old[k]; });
+      if (!Array.isArray(base.facility)) base.facility = [];
+      if (!Array.isArray(base.aspects)) base.aspects = [];
+      if (!Array.isArray(base.top)) base.top = [];
+      if (!Array.isArray(base.attends)) base.attends = [];
+      if (!Array.isArray(base.programs)) base.programs = [];
+      base.programs = base.programs.filter(function(p){ return p && typeof p.p === 'string' && Array.isArray(p.slots); });
+      if (!(base.sat >= 1 && base.sat <= 5)) base.sat = null;
+      if (!(typeof base.nps === 'number' && base.nps >= 0 && base.nps <= 10)) base.nps = null;
+      if (!base.areas || Array.isArray(base.areas)) base.areas = {};
+      if (!base.improve || Array.isArray(base.improve)) base.improve = {};
+      state = base; restored = hasAnswers(state);
+    }
+  }
+} catch (e) {}
+function save(){ try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+var saveT = null;
+function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 300); }
+function changed(){ save(); clearErr(); }
+
+/* ---------- number scales ---------- */
+function buildScale(id, key, min, max, word){
+  var box = $(id);
+  function paint(){ Array.prototype.forEach.call(box.children, function(c, i){ c.setAttribute('aria-pressed', (min + i) === state[key] ? 'true' : 'false'); }); }
+  for (var n = min; n <= max; n++){
+    (function(n){
+      var b = el('button', '', String(n)); b.type = 'button'; b.setAttribute('aria-label', n + ' ' + word);
+      b.addEventListener('click', function(){ state[key] = state[key] === n ? null : n; paint(); changed(); if (key === 'sat') $('q-sat').classList.remove('bad'); });
+      box.appendChild(b);
+    })(n);
+  }
+  paint();
+}
+
+/* ---------- area ratings ---------- */
+function buildAreas(){
+  var box = $('areas');
+  AREAS.forEach(function(a){
+    var row = el('div', 'area'), lab = el('span', 'area-l', a.label);
+    if (a.sub) lab.appendChild(el('small', '', a.sub));
+    var dots = el('span', 'dots'); dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', a.label + ', 1 to 5');
+    function paint(){ Array.prototype.forEach.call(dots.children, function(c, i){ c.setAttribute('aria-pressed', state.areas[a.k] === i + 1 ? 'true' : 'false'); }); }
+    for (var n = 1; n <= 5; n++){
+      (function(n){
+        var b = el('button', '', String(n)); b.type = 'button'; b.setAttribute('aria-label', a.label + ': ' + n + ' out of 5');
+        b.addEventListener('click', function(){ if (state.areas[a.k] === n) delete state.areas[a.k]; else state.areas[a.k] = n; paint(); changed(); });
+        dots.appendChild(b);
+      })(n);
+    }
+    row.appendChild(lab); row.appendChild(dots); box.appendChild(row); paint();
+  });
+}
+
+/* ---------- chips (single or multi select) ---------- */
+function buildChips(id, key, opts, o){
+  o = o || {};
+  var box = $(id), single = o.single === true;
+  function isOn(v){ return single ? state[key] === v : state[key].indexOf(v) >= 0; }
+  function paint(){
+    Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(b){
+      var on = isOn(b.dataset.v);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (o.max) b.classList.toggle('dim', !on && state[key].length >= o.max);
+    });
+    if (o.onPaint) o.onPaint();
+  }
+  opts.forEach(function(opt){
+    var v = typeof opt === 'string' ? opt : opt.v;
+    var b = el('button', 'chip'); b.type = 'button'; b.dataset.v = v;
+    b.appendChild(el('span', 'tick' + (single ? ' round' : '')));
+    b.appendChild(el('span', 'chip-t', typeof opt === 'string' ? opt : (opt.label || opt.v)));
+    b.addEventListener('click', function(){
+      if (single) state[key] = state[key] === v ? '' : v;
+      else {
+        var i = state[key].indexOf(v);
+        if (i >= 0) state[key].splice(i, 1);
+        else if (o.max && state[key].length >= o.max){ if (o.onMax) o.onMax(); return; }
+        else state[key].push(v);
+      }
+      paint(); changed();
+    });
+    box.appendChild(b);
+  });
+  paint();
+}
+
+function bindText(id, key){
+  var i = $(id); i.value = state[key] || '';
+  i.addEventListener('input', function(){ state[key] = i.value; if (i.tagName === 'TEXTAREA') grow(i); i.classList.remove('bad'); saveSoon(); clearErr(); });
+  if (i.tagName === 'TEXTAREA') grow(i);
+}
+
+/* ---------- top coaches ---------- */
+function topPaint(){
+  var n = state.top.length, c = $('topCount');
+  c.textContent = n === 0 ? '' : n < 3 ? n + ' picked. Add ' + (3 - n) + ' more if you can.' :
+    n < MAX_TOP ? n + ' picked. Room for ' + (MAX_TOP - n) + ' more.' : MAX_TOP + ' picked. Tap one to swap it out.';
+  $('topWhyBox').hidden = n === 0;
+  if (n) grow($('topWhy'));
+}
+function topMax(){ var c = $('topCount'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+
+/* ---------- coaches needing improvement: tapping a name opens a feedback box under its row ---------- */
+var improveNotes = {}, panels = {}, improveCols = 0;
+function panelFor(name){
+  if (panels[name]) return panels[name];
+  var p = el('div', 'cpanel'), id = 'imp-' + name.replace(/[^a-z]/gi, '');
+  var l = el('label', '', 'Any specific feedback on how ' + first(name) + ' can improve?'); l.htmlFor = id;
+  var t = el('textarea'); t.id = id; t.rows = 2; t.maxLength = 1500; t.placeholder = 'Optional';
+  t.addEventListener('input', function(){ state.improve[name] = t.value; improveNotes[name] = t.value; grow(t); saveSoon(); });
+  p.appendChild(l); p.appendChild(t); panels[name] = p;
+  return p;
+}
+function colCount(grid){ return getComputedStyle(grid).gridTemplateColumns.split(' ').length; }
+function layoutImprove(){
+  var grid = $('improveGrid'), chips = Array.prototype.slice.call(grid.querySelectorAll('.chip'));
+  var active = document.activeElement;
+  var sel = active && active.tagName === 'TEXTAREA' && grid.contains(active) ? [active.selectionStart, active.selectionEnd] : null;
+  Object.keys(panels).forEach(function(k){ if (panels[k].parentNode) panels[k].parentNode.removeChild(panels[k]); });
+  var rows = [], lastTop = null;
+  chips.forEach(function(c){
+    var on = has(state.improve, c.dataset.v);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false'); c.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (c.offsetTop !== lastTop){ rows.push([]); lastTop = c.offsetTop; }
+    rows[rows.length - 1].push(c);
+  });
+  rows.forEach(function(row){
+    var after = row[row.length - 1];
+    row.forEach(function(c){
+      var n = c.dataset.v;
+      if (!has(state.improve, n)) return;
+      var p = panelFor(n), ta = p.querySelector('textarea');
+      if (ta.value !== state.improve[n]) ta.value = state.improve[n];
+      after.parentNode.insertBefore(p, after.nextSibling); after = p; grow(ta);
+    });
+  });
+  if (sel && document.body.contains(active)){ active.focus({preventScroll:true}); try { active.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+  improveCols = colCount(grid);
+}
+function buildImprove(){
+  var grid = $('improveGrid');
+  COACHES.forEach(function(name){
+    var b = el('button', 'chip'); b.type = 'button'; b.dataset.v = name;
+    b.appendChild(el('span', 'tick')); b.appendChild(el('span', 'chip-t', name));
+    b.addEventListener('click', function(){
+      if (has(state.improve, name)){ improveNotes[name] = state.improve[name]; delete state.improve[name]; }
+      else state.improve[name] = improveNotes[name] || '';
+      layoutImprove(); changed();
+    });
+    grid.appendChild(b);
+  });
+  Object.keys(state.improve).forEach(function(n){ if (COACHES.indexOf(n) < 0) delete state.improve[n]; });
+  layoutImprove();
+  window.addEventListener('resize', function(){ if (colCount(grid) !== improveCols) layoutImprove(); });
+}
+
+/* ---------- programs + day/time picker ---------- */
+var pickerOpen = false;
+function progName(p){ return p.p === 'Other' ? (p.other && p.other.trim() ? p.other.trim() : 'Other program') : p.p; }
+function slotOrder(key){ var i = key.indexOf(' '); return DAYS.indexOf(key.slice(0, i)) * 100 + TIMES.indexOf(key.slice(i + 1)); }
+function sortSlots(slots){ return slots.slice().sort(function(a, b){ return slotOrder(a) - slotOrder(b); }); }
+function progCard(p, idx){
+  var c = el('div', 'prog'), head = el('div', 'prog-head'), h = el('h3', '', progName(p));
+  var rm = el('button', 'linkbtn', 'Remove'); rm.type = 'button';
+  rm.addEventListener('click', function(){ state.programs.splice(idx, 1); renderPrograms(); changed(); });
+  head.appendChild(h); head.appendChild(rm); c.appendChild(head);
+  if (p.p === 'Other'){
+    var f = el('div', 'field'), l = el('label', '', 'Which program would you like to see?'), inp = el('input', 'in');
+    inp.type = 'text'; inp.id = 'progOther'; inp.maxLength = 80; inp.value = p.other || ''; l.htmlFor = 'progOther';
+    inp.addEventListener('input', function(){ p.other = inp.value; h.textContent = progName(p); saveSoon(); });
+    f.appendChild(l); f.appendChild(inp); c.appendChild(f);
+  }
+  c.appendChild(el('p', 'prog-hint', 'Tap every day and time you want added.'));
+  var tabs = el('div', 'bands'), box = el('div'), picks = el('div', 'picks');
+  tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Time of day');
+  function band(){ for (var i = 0; i < BANDS.length; i++) if (BANDS[i].k === p.band) return BANDS[i]; p.band = BANDS[0].k; return BANDS[0]; }
+  function paintTabs(){
+    Array.prototype.forEach.call(tabs.children, function(t, i){
+      var b = BANDS[i], n = 0;
+      p.slots.forEach(function(s){ var ti = TIMES.indexOf(s.slice(s.indexOf(' ') + 1)); if (ti >= b.from && ti <= b.to) n++; });
+      t.setAttribute('aria-selected', b.k === band().k ? 'true' : 'false');
+      var badge = t.querySelector('.band-n'); badge.textContent = n ? String(n) : ''; badge.hidden = !n;
+    });
+  }
+  function drawPicks(){
+    picks.innerHTML = '';
+    var sorted = sortSlots(p.slots);
+    if (!sorted.length){ picks.appendChild(el('p', 'picks-empty', 'No times picked yet. Leave it blank if you just want the program added.')); return; }
+    picks.appendChild(el('span', 'picks-l', sorted.length + (sorted.length === 1 ? ' time picked' : ' times picked')));
+    var wrap = el('div', 'pick-chips');
+    sorted.forEach(function(key){
+      var x = el('button', 'pick', key); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + key);
+      var xi = el('span', 'x', '×'); xi.setAttribute('aria-hidden', 'true'); x.appendChild(xi);
+      x.addEventListener('click', function(){ var k = p.slots.indexOf(key); if (k >= 0) p.slots.splice(k, 1); paintTabs(); drawGrid(); drawPicks(); changed(); });
+      wrap.appendChild(x);
+    });
+    picks.appendChild(wrap);
+  }
+  function drawGrid(){
+    box.innerHTML = '';
+    var b = band(), g = el('div', 'tgrid');
+    g.appendChild(el('span'));
+    DAYS.forEach(function(d){ g.appendChild(el('span', 'tg-day', d)); });
+    for (var ti = b.from; ti <= b.to; ti++){
+      (function(time){
+        g.appendChild(el('span', 'tg-time' + (/:00/.test(time) ? ' hour' : ''), time));
+        DAYS.forEach(function(d){
+          var key = d + ' ' + time, cell = el('button', 'cell'); cell.type = 'button';
+          cell.setAttribute('aria-label', DAY_FULL[d] + ' ' + time);
+          cell.setAttribute('aria-pressed', p.slots.indexOf(key) >= 0 ? 'true' : 'false');
+          cell.addEventListener('click', function(){
+            var k = p.slots.indexOf(key);
+            if (k >= 0) p.slots.splice(k, 1); else p.slots.push(key);
+            cell.setAttribute('aria-pressed', k >= 0 ? 'false' : 'true');
+            paintTabs(); drawPicks(); changed();
+          });
+          g.appendChild(cell);
+        });
+      })(TIMES[ti]);
+    }
+    box.appendChild(g);
+  }
+  BANDS.forEach(function(b){
+    var t = el('button', 'band'); t.type = 'button'; t.setAttribute('role', 'tab');
+    t.appendChild(el('span', 'band-l', b.label)); t.appendChild(el('span', 'band-r', b.range));
+    var n = el('span', 'band-n'); n.hidden = true; t.appendChild(n);
+    t.addEventListener('click', function(){ p.band = b.k; paintTabs(); drawGrid(); saveSoon(); });
+    tabs.appendChild(t);
+  });
+  paintTabs(); drawGrid(); drawPicks();
+  c.appendChild(tabs); c.appendChild(box); c.appendChild(picks);
+  return c;
+}
+function renderPrograms(focusLast){
+  var list = $('progList'); list.innerHTML = '';
+  state.programs.forEach(function(p, i){ list.appendChild(progCard(p, i)); });
+  var used = state.programs.map(function(p){ return p.p; });
+  var left = PROGRAMS.filter(function(o){ return used.indexOf(o.v) < 0; });
+  var showPicker = left.length > 0 && (state.programs.length === 0 || pickerOpen);
+  $('progPicker').hidden = !showPicker;
+  $('progAdd').hidden = showPicker || left.length === 0;
+  $('progPickerLabel').textContent = state.programs.length ? 'Pick another program' : 'Pick a program';
+  $('progCancel').hidden = state.programs.length === 0;
+  var chips = $('progChips'); chips.innerHTML = '';
+  left.forEach(function(o){
+    var b = el('button', 'chip'); b.type = 'button';
+    b.appendChild(el('span', 'plus', '+'));
+    var t = el('span', 'chip-t', o.label || o.v); if (o.sub) t.appendChild(el('small', '', o.sub)); b.appendChild(t);
+    b.addEventListener('click', function(){
+      state.programs.push({p:o.v, other:'', slots:[], band:'early'});
+      pickerOpen = false; renderPrograms(true); changed();
+    });
+    chips.appendChild(b);
+  });
+  if (focusLast && list.lastChild){
+    var card = list.lastChild, inp = card.querySelector('#progOther');
+    if (inp) inp.focus({preventScroll:true});
+    var r = card.getBoundingClientRect();
+    if (r.top < 64 || r.top > window.innerHeight * 0.6) window.scrollBy({top: r.top - 76, behavior: 'smooth'});
+  }
+}
+
+/* ---------- step nav + progress ---------- */
+var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+var stepEls = Array.prototype.slice.call(document.querySelectorAll('.step'));
+var ticking = false;
+function spy(){
+  ticking = false;
+  var vh = window.innerHeight, cur = 0;
+  secs.forEach(function(s, i){ if (s.getBoundingClientRect().top <= vh * 0.4) cur = i; });
+  stepEls.forEach(function(s, i){
+    s.classList.toggle('on', i === cur); s.classList.toggle('past', i < cur);
+    if (i === cur) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+  });
+  var r = $('form').getBoundingClientRect(), span = Math.max(1, r.height - vh * 0.6);
+  $('bar').style.width = (Math.min(1, Math.max(0, (vh * 0.4 - r.top) / span)) * 100).toFixed(1) + '%';
+}
+function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(spy); } }
+
+/* ---------- submit ---------- */
+var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function clearErr(){ $('err').classList.remove('show'); }
+function fail(msg, qId, inputId){
+  var e = $('err'); e.textContent = msg; e.classList.add('show');
+  if (inputId) $(inputId).classList.add('bad');
+  if (qId){
+    var q = $(qId); q.classList.add('bad');
+    if (qId !== 'q-who') q.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  return false;
+}
+function payload(anon){
+  var inOrder = function(arr, ref){ return arr.slice().sort(function(a, b){ return ref.indexOf(a) - ref.indexOf(b); }); };
+  var other = state.aspectOther.trim();
+  return {
+    action:'memberSurvey', v:1, rid:(TEST ? 'TEST-' : '') + state.rid, anonymous:anon,
+    name: anon ? '' : state.name.trim(), email: anon ? '' : state.email.trim(),
+    satisfaction: state.sat, recommend: state.nps, areas: state.areas,
+    favorite: state.favorite.trim(), doesWell: state.doesWell.trim(), changeOne: state.changeOne.trim(),
+    equipment: state.equipment.trim(), facility: inOrder(state.facility, FACILITY), facilityNotes: state.facilityNotes.trim(),
+    aspects: inOrder(state.aspects, ASPECTS).map(function(a){ return a === 'Other' && other ? 'Other: ' + other : a; }),
+    topCoaches: inOrder(state.top, COACHES), topCoachesWhy: state.top.length ? state.topWhy.trim() : '',
+    improve: COACHES.filter(function(n){ return has(state.improve, n); }).map(function(n){ return {coach:n, note:String(state.improve[n] || '').trim()}; }),
+    programs: state.programs.map(function(p){ return {program: p.p === 'Other' ? 'Other: ' + ((p.other || '').trim() || 'not named') : p.p, slots: sortSlots(p.slots)}; }),
+    scheduleNotes: state.scheduleNotes.trim(), tenure: state.tenure, attends: inOrder(state.attends, ATTENDS),
+    anythingElse: state.anything.trim(), src: String(QS.get('src') || '').slice(0, 40), hp: $('hp').value
+  };
+}
+function setBusy(busy, anon){
+  $('btnSubmit').disabled = busy; $('btnAnon').disabled = busy;
+  $('btnSubmit').textContent = busy && !anon ? 'Sending…' : 'Submit my survey';
+  $('btnAnon').textContent = busy && anon ? 'Sending…' : 'Submit anonymously';
+}
+function post(body){
+  var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 45000) : null;
+  return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), signal: ctl ? ctl.signal : undefined})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (timer) clearTimeout(timer); if (!(j && j.saved === true)) throw new Error('not saved'); return j; },
+          function(e){ if (timer) clearTimeout(timer); throw e; });
+}
+function finish(anon, body){
+  try { sessionStorage.removeItem(STORE); } catch (e) {}
+  var who = first(body.name || '');
+  $('doneTitle').textContent = !anon && who ? 'Thank you, ' + who : 'Thank you';
+  $('doneHow').textContent = anon ? 'Sent anonymously. Your name and email were not included.' : 'Sent with your name, so we can follow up if needed.';
+  $('form').hidden = true; $('steps').hidden = true; $('top').hidden = true; $('done').hidden = false;
+  window.scrollTo(0, 0);
+  try { $('done').focus({preventScroll:true}); } catch (e) {}
+}
+function submit(anon){
+  clearErr();
+  Array.prototype.forEach.call(document.querySelectorAll('.bad'), function(n){ n.classList.remove('bad'); });
+  if (state.sat == null) return fail('One question is required: how satisfied are you overall? It is the first one.', 'q-sat');
+  if (!anon){
+    if (!state.name.trim()) return fail('Add your name, or tap "Submit anonymously".', 'q-who', 'fName');
+    var em = state.email.trim();
+    if (em && !EMAIL.test(em)) return fail('That email doesn’t look right. Fix it, clear it, or submit anonymously.', 'q-who', 'fEmail');
+  }
+  var body = payload(anon);
+  setBusy(true, anon);
+  if (PREVIEW){
+    try { console.log('[preview] survey payload (not sent):', JSON.stringify(body)); } catch (e) {}
+    window.__lastSurveyPayload = body;
+    return void setTimeout(function(){ setBusy(false, anon); finish(anon, body); }, 350);
+  }
+  // The response id makes a retry safe: the backend stores each id once.
+  post(body)
+    .catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){ return post(body); }); })
+    .then(function(){ setBusy(false, anon); finish(anon, body); },
+          function(){ setBusy(false, anon); fail('We couldn’t send your survey. Check your connection and try again. Your answers are still here.'); });
+}
+
+/* ---------- hero badge: KODA * MEANS * FRIEND around the ring, like the website's ---------- */
+(function(){
+  var g = $('badgeRing'), s = 'KODA * MEANS * FRIEND * ', NS = 'http://www.w3.org/2000/svg';
+  for (var i = 0; i < s.length; i++){
+    var ch = s.charAt(i), n;
+    if (ch === ' ') continue;
+    if (ch === '*'){ n = document.createElementNS(NS, 'path'); n.setAttribute('d', 'M100 17.5l1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7z'); }
+    else { n = document.createElementNS(NS, 'text'); n.setAttribute('x', '100'); n.setAttribute('y', '30'); n.textContent = ch; }
+    n.setAttribute('transform', 'rotate(' + (-67.5 + 15 * i) + ' 100 100)');
+    g.appendChild(n);
+  }
+})();
+
+/* ---------- start ---------- */
+buildScale('sat', 'sat', 1, 5, 'out of 5');
+buildScale('nps', 'nps', 0, 10, 'out of 10');
+buildAreas();
+buildChips('facility', 'facility', FACILITY);
+buildChips('aspects', 'aspects', ASPECTS, {onPaint:function(){
+  var on = state.aspects.indexOf('Other') >= 0, box = $('aspectOtherBox'), was = !box.hidden;
+  box.hidden = !on; if (on && !was && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.v === 'Other') $('aspectOther').focus();
+}});
+state.top = state.top.filter(function(n){ return COACHES.indexOf(n) >= 0; }).slice(0, MAX_TOP);
+buildChips('topGrid', 'top', COACHES, {max:MAX_TOP, onPaint:topPaint, onMax:topMax});
+buildImprove();
+buildChips('tenure', 'tenure', TENURE, {single:true});
+buildChips('attends', 'attends', ATTENDS);
+['favorite','doesWell','changeOne','equipment','facilityNotes','aspectOther','topWhy','scheduleNotes','anything'].forEach(function(k){ bindText(k, k); });
+bindText('fName', 'name'); bindText('fEmail', 'email');
+renderPrograms();
+$('progAdd').addEventListener('click', function(){ pickerOpen = true; renderPrograms(); var c = $('progChips').querySelector('.chip'); if (c) c.focus({preventScroll:true}); });
+$('progCancel').addEventListener('click', function(){ pickerOpen = false; renderPrograms(); });
+$('btnSubmit').addEventListener('click', function(){ submit(false); });
+$('btnAnon').addEventListener('click', function(){ submit(true); });
+function restart(){ try { sessionStorage.removeItem(STORE); } catch (e) {} location.href = location.pathname + location.search; }
+$('startOver').addEventListener('click', restart);
+$('again').addEventListener('click', restart);
+$('testNote').hidden = !TEST; $('previewNote').hidden = !PREVIEW; $('restoreNote').hidden = !restored;
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+window.addEventListener('load', function(){ Array.prototype.forEach.call(document.querySelectorAll('textarea'), grow); spy(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutImprove(); spy(); });
+spy();
+})();
+</script>
+</body>
+</html>
