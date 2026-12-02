@@ -41,7 +41,7 @@ const A = {
   action: 'memberSurvey', v: 1, rid: 'TEST-' + stamp + '-aaaaaaaa', anonymous: false, name: 'Test Member One', email: 'one@example.com',
   satisfaction: 5, recommend: 10, areas: { programming: 5, coaching: 5, community: 5, classTimes: 3, equipment: 2, cleanliness: 4, communication: 3, value: 4 },
   favorite: 'The 6 AM crew.', doesWell: '=1+1 should stay text', changeOne: 'More rowers.',
-  equipment: 'More rowers', facility: ['Heating & cooling', 'Parking'], facilityNotes: 'Fans by the rig.',
+  equipment: 'More rowers', facility: 'Fans by the rig, and more parking.',
   aspects: ['Motivation and energy', 'Clear instruction and demonstrations', 'Other: remembering names'],
   topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz'], topCoachesWhy: 'They know my name.',
   improve: [{ coach: 'Casey Skram', note: 'Start on time.' }, { coach: 'Dani Sakala', note: '' }],
@@ -51,7 +51,7 @@ const A = {
 const B = { action: 'memberSurvey', v: 1, rid: 'TEST-' + stamp + '-bbbbbbbb', anonymous: true, name: 'Should Not Appear', email: 'hidden@example.com', satisfaction: 3 };
 const C = {
   action: 'memberSurvey', v: 1, rid: 'TEST-' + stamp + '-cccccccc', anonymous: true, name: '', email: '', satisfaction: 4, recommend: 6,
-  areas: { programming: 4, equipment: 3 }, facility: ['Parking', 'Lighting'], aspects: ['Motivation and energy', 'Personalized cues/corrections'],
+  areas: { programming: 4, equipment: 3 }, facility: 'Better lighting.', aspects: ['Motivation and energy', 'Personalized cues/corrections'],
   topCoaches: ['Riley McNamara', 'Kevin Schuetz', 'Maggie Kerrigan', 'Nate Roy'],
   improve: [{ coach: 'Casey Skram', note: 'More cues during lifts.' }],
   programs: [{ program: 'CrossFit', slots: ['Mon 4:30 PM', 'Wed 4:30 PM'] }, { program: "Women's", slots: ['Sat 8:00 AM'] }, { program: 'KodaShred (Functional Bodybuilding)', slots: ['Mon 4:30 PM'] }],

@@ -40,6 +40,7 @@ class Sheet {
   insertColumnsAfter(after, n) { this.maxCols += n; return this; }
   deleteRow(i) { this.rows.splice(i - 1, 1); this.maxRows--; return this; }
   deleteRows(i, n) { if (n < 1 || i + n - 1 > this.maxRows) throw new Error('deleteRows out of bounds'); this.rows.splice(i - 1, n); this.maxRows -= n; return this; }
+  deleteColumns(i, n) { if (n < 1 || i + n - 1 > this.maxCols) throw new Error('deleteColumns out of bounds'); this.rows.forEach(r => r.splice(i - 1, n)); this.maxCols -= n; return this; }
   appendRow(a) { const r = this.getLastRow() + 1; a.forEach((v, j) => this.put(r, j + 1, v)); return this; }
   setName(n) { this.name = n; return this; }
   getName() { return this.name; }
@@ -88,7 +89,7 @@ const full = {
   satisfaction: 5, recommend: 9,
   areas: { programming: 5, coaching: 4, community: 5, classTimes: 3, equipment: 2, cleanliness: 4, communication: 3, value: 4, bogus: 9 },
   favorite: 'The people.', doesWell: '=SUM(1,2) the coaching', changeOne: '-more rowers',
-  equipment: 'A second rig', facility: ['Heating & cooling', 'Parking'], facilityNotes: 'Line 1\nLine 2',
+  equipment: 'A second rig', facility: 'More fans by the rig.\nA second water fountain.',
   aspects: ['Motivation and energy', 'Other: bringing snacks'], topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz', 'A', 'B', 'C'],
   topCoachesWhy: 'They know my name.',
   improve: [{ coach: 'Casey Skram', note: 'Start on time.' }, { coach: 'Dani Sakala', note: '' }, { coach: 'Casey Skram', note: 'dupe' }],
@@ -107,6 +108,8 @@ ok(book.sheets.map(s => s.name).join('|') === 'Summary|Responses|Coach Feedback|
 const resp = book.getSheetByName('Responses');
 const get = (rowNum, header) => resp.cell(rowNum, H.indexOf(header) + 1);
 ok(resp.rows[0].length === H.length && resp.rows[0].every((v, i) => v === H[i]), 'Responses header row has all ' + H.length + ' columns');
+ok(H.length === 32 && H.indexOf('Facility Details') < 0, 'facility is one column now (32 columns, no Facility Details)');
+ok(get(2, 'Facility Improvements') === 'More fans by the rig.\nA second water fountain.', 'facility short answer stored as typed');
 ok(get(2, 'Name') === 'Test Member' && get(2, 'Sent As') === 'Signed', 'name kept, marked Signed');
 ok(get(2, 'Overall Satisfaction (1-5)') === 5 && get(2, 'Recommend to a Friend (0-10)') === 9, 'ratings stored as numbers');
 ok(get(2, 'Equipment') === 2 && get(2, 'Class Times') === 3 && get(2, 'Value') === 4, 'area ratings in their columns');
@@ -133,6 +136,8 @@ const r3 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-22222222-b
 ok(r3.saved === true && r3.row === 3, 'anonymous minimal response saved');
 ok(get(3, 'Name') === '' && get(3, 'Email') === '' && get(3, 'Sent As') === 'Anonymous', 'anonymous response has no name or email');
 ok(get(3, 'Recommend to a Friend (0-10)') === '' && get(3, 'Programming') === '', 'skipped ratings stay blank');
+
+ok(get(3, 'Facility Improvements') === '', 'a skipped facility answer stays blank');
 
 const r4 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-33333333-cccc', satisfaction: 7 });
 ok(r4.saved === false && r4.status === 'error' && resp.getLastRow() === 3, 'missing or bad satisfaction is refused');
@@ -174,6 +179,8 @@ ok(admin('values', TEST_KEY, { sheet: 'No Such Tab' }).status === 'error', 'valu
 ok(admin('rebuild', TEST_KEY).status === 'ok', 'rebuild with the key works');
 const pub = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-66666666-ffff', satisfaction: 5 });
 ok(!('id' in pub) && !('url' in pub), 'a public submission never gets the sheet id or link back');
+const legacy = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-77777777-gggg', satisfaction: 4, facility: ['Heating & cooling', 'Parking'], facilityNotes: 'Fans by the rig.' });
+ok(legacy.saved === true && get(legacy.row, 'Facility Improvements') === 'Heating & cooling\nParking\nFans by the rig.', 'an old copy of the page (facility picks + notes) is still kept as text');
 
 /* ---------- clear tests ---------- */
 const cleared = admin('clearTests', TEST_KEY);
@@ -197,7 +204,32 @@ sum.rows.concat(book.getSheetByName('Class Demand').rows).forEach(r => r.forEach
   if (depth !== 0 || inStr) { balanced = false; console.log('    unbalanced: ' + v); }
 }));
 ok(balanced, 'all formulas have balanced quotes and brackets');
+ok(!sum.rows.some(r => /facility/i.test(String(r[0]))), 'no facility tally on the Summary (it is a written answer now)');
 if (PRINT) { sum.rows.forEach((r, i) => console.log(String(i + 1).padStart(3) + ' | ' + r.join(' | '))); book.getSheetByName('Class Demand').rows.forEach(r => console.log(r.join(' | '))); }
+
+/* ---------- column changes never move an answer ---------- */
+console.log('Columns');
+const headerNow = () => { const r = resp.rows[0].slice(); while (r.length && (r[r.length - 1] === '' || r[r.length - 1] === undefined)) r.pop(); return r; };
+const realId = get(2, 'Response ID');
+// 1. Answers exist and the code gains a heading at the end: it is added, nothing moves.
+run('MSURVEY_HEADERS.push("New Question"); MSURVEY_WIDTHS.push(200)');
+run('mSurveyBook_()');
+ok(headerNow().length === 33 && headerNow()[32] === 'New Question' && get(2, 'Name') === 'Real Person' && get(2, 'Response ID') === realId,
+  'a heading added at the end appears, and the existing answer stays under its own headings');
+// 2. Answers exist and a heading disappears from the code: stop, change nothing.
+run('MSURVEY_HEADERS.pop(); MSURVEY_WIDTHS.pop()');
+let threw = '';
+try { sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-88888888-hhhh', satisfaction: 5 }); } catch (e) { threw = String(e.message); }
+ok(/no longer match/.test(threw) && resp.getLastRow() === 2 && headerNow().length === 33, 'a removed heading with answers present stops with an error and changes nothing');
+// 3. The real case from 2026-12-02: the old 33-column layout (with Facility Details) and no answers yet.
+resp.deleteRows(2, 1);
+const oldLayout = H.slice(); oldLayout.splice(H.indexOf('Facility Improvements') + 1, 0, 'Facility Details');
+resp.rows[0] = oldLayout; resp.maxCols = 33;
+run('mSurveyBook_()');
+ok(headerNow().length === 32 && headerNow().every((v, i) => v === H[i]) && resp.maxCols === 32, 'an empty tab on the old layout is re-headed to the 32 current columns');
+ok(sum.cell(2, 2) === '=COUNTA(Responses!AF2:AF)', 'and the Summary is rebuilt against the new columns: ' + sum.cell(2, 2));
+const after = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-99999999-iiii', satisfaction: 5, facility: 'Fans', name: 'Layout Check' });
+ok(after.saved === true && get(2, 'Facility Improvements') === 'Fans' && get(2, 'Response ID') === 'TEST-99999999-iiii' && resp.rows[1].length === 32, 'the next answer lands under the right headings');
 
 /* ---------- site lists match the lists the Summary counts ---------- */
 console.log('Site vs backend lists');
@@ -208,7 +240,7 @@ function siteList(name) {
 }
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 ok(same(siteList('ASPECTS').filter(v => v !== 'Other'), run('MSURVEY_ASPECTS')), 'coaching aspects');
-ok(same(siteList('FACILITY'), run('MSURVEY_FACILITY')), 'facility options');
+ok(!/var FACILITY\b/.test(site) && run('typeof MSURVEY_FACILITY') === 'undefined', 'no facility option list on either side (short answer)');
 ok(same(siteList('PROGRAMS').map(p => p.v).filter(v => v !== 'Other'), run('MSURVEY_PROGRAMS')), 'programs');
 ok(same(siteList('TENURE'), run('MSURVEY_TENURE')), 'membership length options');
 ok(same(siteList('ATTENDS'), run('MSURVEY_ATTENDS')), 'classes taken options');

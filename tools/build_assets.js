@@ -30,7 +30,7 @@ const og = `<!doctype html><html><head><meta charset="utf-8">
   .top svg { width: 60px; }
   .kicker { margin-top: 74px; font-size: 24px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: ${GOLD}; }
   h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 168px; line-height: .92; letter-spacing: -.01em; margin-top: 10px; }
-  .sub { margin-top: 22px; font-size: 32px; font-weight: 500; color: rgba(255,255,255,.86); max-width: 900px; }
+  .sub { margin-top: 22px; font-size: 30px; font-weight: 500; color: rgba(255,255,255,.86); white-space: nowrap; }
   .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: ${GOLD}; }
 </style></head><body>
   <svg class="bg" viewBox="0 0 1961 1078"><path fill="#fff" d="${KX}"/></svg>
@@ -38,7 +38,7 @@ const og = `<!doctype html><html><head><meta charset="utf-8">
     <div class="top"><svg viewBox="0 0 1961 1078"><path fill="#fff" d="${KX}"/></svg>KODA CROSSFIT IRON VIEW</div>
     <div class="kicker">Year-end check-in</div>
     <h1>2026 Member Survey</h1>
-    <div class="sub">Two minutes if you just tap. Sign it or stay anonymous.</div>
+    <div class="sub">Tell us what's working and what you want to see in 2027.</div>
   </div>
   <div class="rule"></div>
 </body></html>`;

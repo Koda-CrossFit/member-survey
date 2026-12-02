@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 Member Survey | Koda CrossFit Iron View</title>
-<meta name="description" content="Koda CrossFit Iron View's year-end member survey. Two minutes if you just tap, and you can sign it or stay anonymous.">
+<meta name="description" content="Koda CrossFit Iron View's year-end member survey. Tell us what's working, what isn't, and what you want to see in 2027.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0C1A2B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026 Member Survey | Koda CrossFit Iron View">
-<meta property="og:description" content="Tell us what's working, what isn't, and what you want to see in 2027. Two minutes if you just tap.">
+<meta property="og:description" content="Tell us what's working, what isn't, and what you want to see in 2027.">
 <meta property="og:image" content="https://koda-crossfit.github.io/member-survey/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -61,11 +61,7 @@
   .badge path{fill:currentColor}
   .kicker{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
   .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,9vw,76px);line-height:1;letter-spacing:-.02em;margin:8px 0 14px}
-  .lead{max-width:600px;margin:0 auto;font-size:clamp(17px,2.4vw,20px);font-weight:500;line-height:1.4;letter-spacing:-.02em;color:#E8ECF0}
-  .facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 28px}
-  .facts li{font-size:14px;font-weight:500;color:#E8ECF0;background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px}
-  .facts b{color:#fff;font-weight:700}
+  .lead{max-width:600px;margin:0 auto 28px;font-size:clamp(17px,2.4vw,20px);font-weight:500;line-height:1.4;letter-spacing:-.02em;color:#E8ECF0}
 
   /* ---- buttons ---- */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 24px;
@@ -206,8 +202,13 @@
   .picker{border:1.5px dashed var(--edge);border-radius:12px;padding:16px 18px 18px;background:#FAFBFC}
   .picker-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
   .picker-head span{font-size:15px;font-weight:600;color:var(--ink)}
-  .add{width:100%;border:1.5px dashed var(--edge);border-radius:12px;padding:14px;font-size:15px;font-weight:600;color:var(--ink);background:#FAFBFC;
-    display:flex;align-items:center;justify-content:center;gap:10px}
+  /* "Add another program": a big navy block so nobody misses it. */
+  .add{width:100%;min-height:84px;border:0;border-radius:12px;padding:22px 20px;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
+    color:#fff;background:var(--navy);box-shadow:var(--btn-shadow);display:flex;align-items:center;justify-content:center;gap:14px;
+    transition:transform .12s,background .12s}
+  .add:hover{background:var(--navy-700)}
+  .add:active{transform:translateY(1px)}
+  .add .plus{width:34px;height:34px;font-size:25px;font-weight:700;background:#fff;color:var(--navy)}
 
   /* finish */
   .who{background:var(--soft);border-radius:12px;padding:20px}
@@ -272,6 +273,7 @@
     .tg-day{font-size:11.5px}
     .tg-time{font-size:11.5px;padding-right:5px}
     .picker{padding:14px 12px 16px}
+    .add{font-size:19px;padding:22px 12px;gap:12px}
     .who{padding:16px 14px}
     .submit-row{flex-direction:column}
     .done-card{padding:38px 18px 34px}
@@ -303,12 +305,7 @@
     </svg>
     <p class="kicker">Year-end check-in</p>
     <h1>2026 Member Survey</h1>
-    <p class="lead">Koda means friend, and friends are honest with each other. Tell us what's working, what isn't, and what you want to see in 2027.</p>
-    <ul class="facts">
-      <li><b>2 minutes</b> if you just tap</li>
-      <li><b>1 required</b> question</li>
-      <li><b>Anonymous</b> if you want</li>
-    </ul>
+    <p class="lead">Tell us what's working, what isn't, and what you want to see in 2027.</p>
     <a class="btn btn-light" href="#s1">Start the survey</a>
   </div>
 </section>
@@ -385,12 +382,8 @@
       </div>
 
       <div class="q">
-        <div class="q-label" id="l-fac">What facility improvements would you most like to see around the gym?</div>
-        <div class="q-hint">Tap any that apply, then add detail if you'd like.</div>
-        <div class="q-body">
-          <div class="chips" id="facility" role="group" aria-labelledby="l-fac"></div>
-          <div class="reveal field"><label for="facilityNotes">Details or other ideas <span>(optional)</span></label><textarea id="facilityNotes" rows="2" maxlength="2000"></textarea></div>
-        </div>
+        <label class="q-label" for="facility">What facility improvements would you most like to see around the gym?</label>
+        <div class="q-body"><textarea id="facility" rows="2" maxlength="2000"></textarea></div>
       </div>
     </section>
 
@@ -408,7 +401,7 @@
       </div>
 
       <div class="q">
-        <div class="q-label" id="l-top">Who are the top 3 to 5 coaches at the gym?</div>
+        <div class="q-label" id="l-top">Who are the top 3-5 coaches at the gym?</div>
         <div class="q-hint">Tap up to 5 names.</div>
         <div class="q-body">
           <div class="coach-grid" id="topGrid" role="group" aria-labelledby="l-top"></div>
@@ -541,8 +534,6 @@ var AREAS = [
   {k:'communication', label:'Communication', sub:'Emails, app, social'},
   {k:'value', label:'Value for the price'}
 ];
-var FACILITY = ['Bathrooms & showers','Heating & cooling','Cleanliness','Layout & floor space','Storage & cubbies',
-  'Sound system','Outdoor area','Lobby & hangout space','Lighting','Parking'];
 var ASPECTS = ['Clear instruction and demonstrations','Safety and injury prevention','Personalized cues/corrections',
   'Motivation and energy','Technical knowledge','Class structure and flow','Accountability and encouragement',
   'Creating a fun and entertaining environment','Other'];
@@ -588,13 +579,13 @@ function newId(){
   return a;
 }
 function blank(){
-  return { rid:newId(), sat:null, nps:null, areas:{}, favorite:'', doesWell:'', changeOne:'', equipment:'', facility:[], facilityNotes:'',
+  return { rid:newId(), sat:null, nps:null, areas:{}, favorite:'', doesWell:'', changeOne:'', equipment:'', facility:'',
     aspects:[], aspectOther:'', top:[], topWhy:'', improve:{}, programs:[], scheduleNotes:'', tenure:'', attends:[], anything:'', name:'', email:'' };
 }
 function hasAnswers(s){
-  return s.sat != null || s.nps != null || Object.keys(s.areas).length > 0 || s.facility.length > 0 || s.aspects.length > 0 || s.top.length > 0 ||
+  return s.sat != null || s.nps != null || Object.keys(s.areas).length > 0 || s.aspects.length > 0 || s.top.length > 0 ||
     Object.keys(s.improve).length > 0 || s.programs.length > 0 || s.attends.length > 0 || !!s.tenure ||
-    ['favorite','doesWell','changeOne','equipment','facilityNotes','topWhy','scheduleNotes','anything','name','email'].some(function(k){ return !!String(s[k] || '').trim(); });
+    ['favorite','doesWell','changeOne','equipment','facility','topWhy','scheduleNotes','anything','name','email'].some(function(k){ return !!String(s[k] || '').trim(); });
 }
 
 /* ---------- state (kept for this tab only, so a refresh doesn't lose answers) ---------- */
@@ -605,7 +596,6 @@ try {
     var old = JSON.parse(raw), base = blank();
     if (old && typeof old === 'object' && typeof old.rid === 'string'){
       Object.keys(base).forEach(function(k){ if (has(old, k) && typeof old[k] === typeof base[k] || (has(old, k) && base[k] === null)) base[k] = old[k]; });
-      if (!Array.isArray(base.facility)) base.facility = [];
       if (!Array.isArray(base.aspects)) base.aspects = [];
       if (!Array.isArray(base.top)) base.top = [];
       if (!Array.isArray(base.attends)) base.attends = [];
@@ -903,7 +893,7 @@ function payload(anon){
     name: anon ? '' : state.name.trim(), email: anon ? '' : state.email.trim(),
     satisfaction: state.sat, recommend: state.nps, areas: state.areas,
     favorite: state.favorite.trim(), doesWell: state.doesWell.trim(), changeOne: state.changeOne.trim(),
-    equipment: state.equipment.trim(), facility: inOrder(state.facility, FACILITY), facilityNotes: state.facilityNotes.trim(),
+    equipment: state.equipment.trim(), facility: state.facility.trim(),
     aspects: inOrder(state.aspects, ASPECTS).map(function(a){ return a === 'Other' && other ? 'Other: ' + other : a; }),
     topCoaches: inOrder(state.top, COACHES), topCoachesWhy: state.top.length ? state.topWhy.trim() : '',
     improve: COACHES.filter(function(n){ return has(state.improve, n); }).map(function(n){ return {coach:n, note:String(state.improve[n] || '').trim()}; }),
@@ -974,7 +964,6 @@ function submit(anon){
 buildScale('sat', 'sat', 1, 5, 'out of 5');
 buildScale('nps', 'nps', 0, 10, 'out of 10');
 buildAreas();
-buildChips('facility', 'facility', FACILITY);
 buildChips('aspects', 'aspects', ASPECTS, {onPaint:function(){
   var on = state.aspects.indexOf('Other') >= 0, box = $('aspectOtherBox'), was = !box.hidden;
   box.hidden = !on; if (on && !was && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.v === 'Other') $('aspectOther').focus();
@@ -984,7 +973,7 @@ buildChips('topGrid', 'top', COACHES, {max:MAX_TOP, onPaint:topPaint, onMax:topM
 buildImprove();
 buildChips('tenure', 'tenure', TENURE, {single:true});
 buildChips('attends', 'attends', ATTENDS);
-['favorite','doesWell','changeOne','equipment','facilityNotes','aspectOther','topWhy','scheduleNotes','anything'].forEach(function(k){ bindText(k, k); });
+['favorite','doesWell','changeOne','equipment','facility','aspectOther','topWhy','scheduleNotes','anything'].forEach(function(k){ bindText(k, k); });
 bindText('fName', 'name'); bindText('fEmail', 'email');
 renderPrograms();
 $('progAdd').addEventListener('click', function(){ pickerOpen = true; renderPrograms(); var c = $('progChips').querySelector('.chip'); if (c) c.focus({preventScroll:true}); });

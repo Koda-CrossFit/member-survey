@@ -23,7 +23,9 @@ Only the first question is required. An anonymous submit sends no name or email,
 
 ## Changing questions or options
 
-The option lists (coaches, facility chips, programs, and so on) sit at the top of the script in `index.html`. The same lists exist in `MemberSurvey.js`, where they only feed the Summary tab. Answers are stored exactly as sent, so nothing is lost if the two drift, but the Summary only counts options it knows. After changing a list: edit both files, redeploy the backend, then run the `rebuild` admin action.
+The option lists (coaches, coaching aspects, programs, and so on) sit at the top of the script in `index.html`. The same lists exist in `MemberSurvey.js`, where they only feed the Summary tab. Answers are stored exactly as sent, so nothing is lost if the two drift, but the Summary only counts options it knows. After changing a list: edit both files, redeploy the backend, then run the `rebuild` admin action.
+
+The Responses columns are the `MSURVEY_HEADERS` list in `MemberSurvey.js`. While the tab has no answers, the backend re-heads it to match that list on the next call. Once answers exist, only add columns at the end: removing, renaming or moving one makes the backend stop with an error instead of putting answers under the wrong heading.
 
 ## Links you can use
 
