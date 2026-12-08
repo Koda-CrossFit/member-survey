@@ -44,7 +44,8 @@ const A = {
   favorite: 'The 6 AM crew.', doesWell: '=1+1 should stay text', changeOne: 'More rowers.',
   equipment: 'More rowers', facility: 'Fans by the rig, and more parking.',
   aspects: ['Motivation and energy', 'Clear instruction and demonstrations', 'Other: remembering names'],
-  topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz'], topCoachesWhy: 'They know my name.',
+  topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz'],
+  topCoachNotes: [{ coach: 'Riley McNamara', note: 'Knows my name.' }, { coach: 'Kevin Schuetz', note: 'Great cues.' }],
   improve: [{ coach: 'Casey Skram', note: 'Start on time.' }, { coach: 'Dani Sakala', note: '' }],
   programs: [{ program: 'CrossFit', slots: ['Mon 4:30 PM', 'Tue 4:30 PM', 'Sat 5:00 AM', 'Fri 7:00 PM', 'Fri 12:00 PM'] }, { program: 'Gymnastics', slots: [] }, { program: 'Other: Yoga', slots: ['Wed 12:30 PM'] }],
   scheduleNotes: 'Longer open gym.', tenure: '1-2 years', attends: ['CrossFit', 'Open Gym'], anythingElse: 'Thanks!', src: 'livetest', hp: ''

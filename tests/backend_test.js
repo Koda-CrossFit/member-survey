@@ -145,12 +145,21 @@ const r5 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-44444444-d
 ok(r5.saved === true && r5.filtered === true && resp.getLastRow() === 3 && book.getSheetByName('Filtered').getLastRow() === 1, 'bot-check submissions are kept apart');
 const r6 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'x', satisfaction: 1, name: 'Real Person' });
 ok(r6.saved === true && /^srv-/.test(String(get(4, 'Response ID'))), 'a missing id gets a server-made one');
-// The "why" box under the top coaches is always on the page, so it can arrive with no coach picked.
+// Each top coach has its own "why" box since 2026-12-08 (topCoachNotes).
+const coachRowsNotes = coach.getLastRow();
+const r6c = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-6c6c6c6c-why1', satisfaction: 5,
+  topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz'],
+  topCoachNotes: [{ coach: 'Kevin Schuetz', note: '=cmd' }, { coach: 'Riley McNamara', note: 'Knows my name.' }, { coach: 'Riley McNamara', note: 'dupe' }, { coach: 'Not Picked', note: 'x' }, null] });
+ok(r6c.saved === true && get(5, 'What They Like About Them') === 'Riley McNamara: Knows my name.\n\nKevin Schuetz: =cmd',
+  'each top coach\'s "why" is listed under their name: ' + JSON.stringify(get(5, 'What They Like About Them')));
+ok(coach.getLastRow() === coachRowsNotes + 3 && coach.cell(coachRowsNotes + 1, 4) === 'Knows my name.' && coach.cell(coachRowsNotes + 2, 4) === '' && coach.cell(coachRowsNotes + 3, 4) === "'=cmd",
+  'each top coach row carries that coach\'s own comment, and a coach who was not picked gets no row');
+// The page before that had one box for all the picks, and it could arrive with no coach picked.
 const coachRowsBefore = coach.getLastRow();
-const r6b = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-66666666-ffff', satisfaction: 4, topCoachesWhy: 'They all care.', tenure: '6-8 years' });
-ok(r6b.saved === true && get(5, 'What They Like About Them') === 'They all care.' && get(5, 'Top Coaches') === '' && coach.getLastRow() === coachRowsBefore,
+const r6b = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-6b6b6b6b-why0', satisfaction: 4, topCoachesWhy: 'They all care.', tenure: '6-8 years' });
+ok(r6b.saved === true && get(6, 'What They Like About Them') === 'They all care.' && get(6, 'Top Coaches') === '' && coach.getLastRow() === coachRowsBefore,
   'a "why" with no coach picked is kept on Responses and adds no coach row');
-ok(get(5, 'Member For') === '6-8 years' && get(2, 'Member For') === '1-2 years', 'membership length stored as picked');
+ok(get(6, 'Member For') === '6-8 years' && get(2, 'Member For') === '1-2 years', 'membership length stored as picked');
 
 /* ---------- capacity ---------- */
 const many = { action: 'memberSurvey', rid: 'TEST-55555555-eeee', satisfaction: 4, programs: [] };

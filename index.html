@@ -402,11 +402,10 @@
 
       <div class="q">
         <div class="q-label" id="l-top">Who are the top 3-5 coaches at the gym?</div>
-        <div class="q-hint">Tap up to 5 names.</div>
+        <div class="q-hint">Tap up to 5 names. A box opens under each one if you want to say why.</div>
         <div class="q-body">
           <div class="coach-grid" id="topGrid" role="group" aria-labelledby="l-top"></div>
           <div class="count" id="topCount" aria-live="polite"></div>
-          <div class="reveal field" id="topWhyBox"><label for="topWhy">Why these coaches? <span>(optional)</span></label><textarea id="topWhy" rows="2" maxlength="2000"></textarea></div>
         </div>
       </div>
 
@@ -571,6 +570,12 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function first(name){ return String(name).split(' ')[0]; }
+// First name for a box label, with the last initial when two coaches share it ("Emily B.").
+function shortName(name){
+  var parts = String(name).split(' '), f = parts[0];
+  var shared = COACHES.filter(function(n){ return first(n) === f; }).length > 1;
+  return shared && parts.length > 1 ? f + ' ' + parts[parts.length - 1].charAt(0) + '.' : f;
+}
 function grow(t){ t.style.height = 'auto'; if (t.scrollHeight) t.style.height = (t.scrollHeight + 3) + 'px'; }
 function newId(){
   var a;
@@ -580,12 +585,12 @@ function newId(){
 }
 function blank(){
   return { rid:newId(), sat:null, nps:null, areas:{}, favorite:'', doesWell:'', changeOne:'', equipment:'', facility:'',
-    aspects:[], aspectOther:'', top:[], topWhy:'', improve:{}, programs:[], scheduleNotes:'', tenure:'', attends:[], anything:'', name:'', email:'' };
+    aspects:[], aspectOther:'', top:[], topNotes:{}, improve:{}, programs:[], scheduleNotes:'', tenure:'', attends:[], anything:'', name:'', email:'' };
 }
 function hasAnswers(s){
   return s.sat != null || s.nps != null || Object.keys(s.areas).length > 0 || s.aspects.length > 0 || s.top.length > 0 ||
     Object.keys(s.improve).length > 0 || s.programs.length > 0 || s.attends.length > 0 || !!s.tenure ||
-    ['favorite','doesWell','changeOne','equipment','facility','topWhy','scheduleNotes','anything','name','email'].some(function(k){ return !!String(s[k] || '').trim(); });
+    ['favorite','doesWell','changeOne','equipment','facility','scheduleNotes','anything','name','email'].some(function(k){ return !!String(s[k] || '').trim(); });
 }
 
 /* ---------- state (kept for this tab only, so a refresh doesn't lose answers) ---------- */
@@ -605,6 +610,7 @@ try {
       if (!(typeof base.nps === 'number' && base.nps >= 0 && base.nps <= 10)) base.nps = null;
       if (!base.areas || Array.isArray(base.areas)) base.areas = {};
       if (!base.improve || Array.isArray(base.improve)) base.improve = {};
+      if (!base.topNotes || Array.isArray(base.topNotes)) base.topNotes = {};
       if (TENURE.indexOf(base.tenure) < 0) base.tenure = '';
       state = base; restored = hasAnswers(state);
     }
@@ -687,66 +693,99 @@ function bindText(id, key){
   if (i.tagName === 'TEXTAREA') grow(i);
 }
 
-/* ---------- top coaches ---------- */
-function topPaint(){
-  var n = state.top.length, c = $('topCount');
-  c.textContent = n === 0 ? '' : n < 3 ? n + ' picked. Add ' + (3 - n) + ' more if you can.' :
-    n < MAX_TOP ? n + ' picked. Room for ' + (MAX_TOP - n) + ' more.' : MAX_TOP + ' picked. Tap one to swap it out.';
-}
-function topMax(){ var c = $('topCount'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
-
-/* ---------- coaches needing improvement: tapping a name opens a feedback box under its row ---------- */
-var improveNotes = {}, panels = {}, improveCols = 0;
-function panelFor(name){
-  if (panels[name]) return panels[name];
-  var p = el('div', 'cpanel'), id = 'imp-' + name.replace(/[^a-z]/gi, '');
-  var l = el('label', '', 'Any specific feedback on how ' + first(name) + ' can improve?'); l.htmlFor = id;
-  var t = el('textarea'); t.id = id; t.rows = 2; t.maxLength = 1500; t.placeholder = 'Optional';
-  t.addEventListener('input', function(){ state.improve[name] = t.value; improveNotes[name] = t.value; grow(t); saveSoon(); });
-  p.appendChild(l); p.appendChild(t); panels[name] = p;
-  return p;
-}
+/* ---------- coach grids: tapping a name opens an optional box under its row ---------- */
 function colCount(grid){ return getComputedStyle(grid).gridTemplateColumns.split(' ').length; }
-function layoutImprove(){
-  var grid = $('improveGrid'), chips = Array.prototype.slice.call(grid.querySelectorAll('.chip'));
-  var active = document.activeElement;
-  var sel = active && active.tagName === 'TEXTAREA' && grid.contains(active) ? [active.selectionStart, active.selectionEnd] : null;
-  Object.keys(panels).forEach(function(k){ if (panels[k].parentNode) panels[k].parentNode.removeChild(panels[k]); });
-  var rows = [], lastTop = null;
-  chips.forEach(function(c){
-    var on = has(state.improve, c.dataset.v);
-    c.setAttribute('aria-pressed', on ? 'true' : 'false'); c.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (c.offsetTop !== lastTop){ rows.push([]); lastTop = c.offsetTop; }
-    rows[rows.length - 1].push(c);
-  });
-  rows.forEach(function(row){
-    var after = row[row.length - 1];
-    row.forEach(function(c){
-      var n = c.dataset.v;
-      if (!has(state.improve, n)) return;
-      var p = panelFor(n), ta = p.querySelector('textarea');
-      if (ta.value !== state.improve[n]) ta.value = state.improve[n];
-      after.parentNode.insertBefore(p, after.nextSibling); after = p; grow(ta);
+// o.isOn(name), o.toggle(name) (return false to refuse the tap), o.note(name), o.setNote(name, text),
+// o.label(name), o.prefix (for the box ids), o.onPaint(chips). Returns the function that lays the boxes out again.
+function coachGrid(gridId, o){
+  var grid = $(gridId), panels = {}, cols = 0;
+  function panelFor(name){
+    if (panels[name]) return panels[name];
+    var p = el('div', 'cpanel'), id = o.prefix + name.replace(/[^a-z]/gi, '');
+    var l = el('label', '', o.label(name)); l.htmlFor = id;
+    var t = el('textarea'); t.id = id; t.rows = 2; t.maxLength = 1500; t.placeholder = 'Optional';
+    t.addEventListener('input', function(){ o.setNote(name, t.value); grow(t); saveSoon(); });
+    p.appendChild(l); p.appendChild(t); panels[name] = p;
+    return p;
+  }
+  function layout(){
+    var chips = Array.prototype.slice.call(grid.querySelectorAll('.chip'));
+    var active = document.activeElement;
+    var sel = active && active.tagName === 'TEXTAREA' && grid.contains(active) ? [active.selectionStart, active.selectionEnd] : null;
+    Object.keys(panels).forEach(function(k){ if (panels[k].parentNode) panels[k].parentNode.removeChild(panels[k]); });
+    var rows = [], lastTop = null;
+    chips.forEach(function(c){
+      var on = o.isOn(c.dataset.v);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false'); c.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (c.offsetTop !== lastTop){ rows.push([]); lastTop = c.offsetTop; }
+      rows[rows.length - 1].push(c);
     });
-  });
-  if (sel && document.body.contains(active)){ active.focus({preventScroll:true}); try { active.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
-  improveCols = colCount(grid);
-}
-function buildImprove(){
-  var grid = $('improveGrid');
+    rows.forEach(function(row){
+      var after = row[row.length - 1];
+      row.forEach(function(c){
+        var n = c.dataset.v;
+        if (!o.isOn(n)) return;
+        var p = panelFor(n), ta = p.querySelector('textarea'), text = String(o.note(n) || '');
+        if (ta.value !== text) ta.value = text;
+        after.parentNode.insertBefore(p, after.nextSibling); after = p; grow(ta);
+      });
+    });
+    if (sel && document.body.contains(active)){ active.focus({preventScroll:true}); try { active.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+    if (o.onPaint) o.onPaint(chips);
+    cols = colCount(grid);
+  }
   COACHES.forEach(function(name){
     var b = el('button', 'chip'); b.type = 'button'; b.dataset.v = name;
     b.appendChild(el('span', 'tick')); b.appendChild(el('span', 'chip-t', name));
-    b.addEventListener('click', function(){
-      if (has(state.improve, name)){ improveNotes[name] = state.improve[name]; delete state.improve[name]; }
-      else state.improve[name] = improveNotes[name] || '';
-      layoutImprove(); changed();
-    });
+    b.addEventListener('click', function(){ if (o.toggle(name) === false) return; layout(); changed(); });
     grid.appendChild(b);
   });
+  layout();
+  window.addEventListener('resize', function(){ if (colCount(grid) !== cols) layout(); });
+  return layout;
+}
+
+/* ---------- top coaches: up to 5, each with its own "why" box ---------- */
+var topKept = {};   // what was typed for a coach who was then un-picked, in case they are picked again
+function topPaint(chips){
+  var n = state.top.length, c = $('topCount');
+  c.textContent = n === 0 ? '' : n < 3 ? n + ' picked. Add ' + (3 - n) + ' more if you can.' :
+    n < MAX_TOP ? n + ' picked. Room for ' + (MAX_TOP - n) + ' more.' : MAX_TOP + ' picked. Tap one to swap it out.';
+  chips.forEach(function(b){ b.classList.toggle('dim', n >= MAX_TOP && state.top.indexOf(b.dataset.v) < 0); });
+}
+function topMax(){ var c = $('topCount'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+function buildTop(){
+  state.top = state.top.filter(function(n){ return COACHES.indexOf(n) >= 0; }).slice(0, MAX_TOP);
+  Object.keys(state.topNotes).forEach(function(n){ if (state.top.indexOf(n) < 0) delete state.topNotes[n]; });
+  return coachGrid('topGrid', {
+    prefix:'top-', label:function(n){ return 'Why ' + shortName(n) + '?'; },
+    isOn:function(n){ return state.top.indexOf(n) >= 0; },
+    toggle:function(n){
+      var i = state.top.indexOf(n);
+      if (i >= 0){ state.top.splice(i, 1); topKept[n] = state.topNotes[n] || ''; delete state.topNotes[n]; }
+      else if (state.top.length >= MAX_TOP){ topMax(); return false; }
+      else { state.top.push(n); state.topNotes[n] = topKept[n] || ''; }
+    },
+    note:function(n){ return state.topNotes[n]; },
+    setNote:function(n, v){ state.topNotes[n] = v; },
+    onPaint:topPaint
+  });
+}
+
+/* ---------- coaches needing improvement: each with its own feedback box ---------- */
+var improveKept = {};
+function buildImprove(){
   Object.keys(state.improve).forEach(function(n){ if (COACHES.indexOf(n) < 0) delete state.improve[n]; });
-  layoutImprove();
-  window.addEventListener('resize', function(){ if (colCount(grid) !== improveCols) layoutImprove(); });
+  return coachGrid('improveGrid', {
+    prefix:'imp-', label:function(n){ return 'Any specific feedback on how ' + shortName(n) + ' can improve?'; },
+    isOn:function(n){ return has(state.improve, n); },
+    toggle:function(n){
+      if (has(state.improve, n)){ improveKept[n] = state.improve[n]; delete state.improve[n]; }
+      else state.improve[n] = improveKept[n] || '';
+    },
+    note:function(n){ return state.improve[n]; },
+    setNote:function(n, v){ state.improve[n] = v; }
+  });
 }
 
 /* ---------- programs + day/time picker ---------- */
@@ -894,7 +933,8 @@ function payload(anon){
     favorite: state.favorite.trim(), doesWell: state.doesWell.trim(), changeOne: state.changeOne.trim(),
     equipment: state.equipment.trim(), facility: state.facility.trim(),
     aspects: inOrder(state.aspects, ASPECTS).map(function(a){ return a === 'Other' && other ? 'Other: ' + other : a; }),
-    topCoaches: inOrder(state.top, COACHES), topCoachesWhy: state.topWhy.trim(),
+    topCoaches: inOrder(state.top, COACHES),
+    topCoachNotes: inOrder(state.top, COACHES).map(function(n){ return {coach:n, note:String(state.topNotes[n] || '').trim()}; }).filter(function(x){ return x.note; }),
     improve: COACHES.filter(function(n){ return has(state.improve, n); }).map(function(n){ return {coach:n, note:String(state.improve[n] || '').trim()}; }),
     programs: state.programs.map(function(p){ return {program: p.p === 'Other' ? 'Other: ' + ((p.other || '').trim() || 'not named') : p.p, slots: sortSlots(p.slots)}; }),
     scheduleNotes: state.scheduleNotes.trim(), tenure: state.tenure, attends: inOrder(state.attends, ATTENDS),
@@ -967,12 +1007,10 @@ buildChips('aspects', 'aspects', ASPECTS, {onPaint:function(){
   var on = state.aspects.indexOf('Other') >= 0, box = $('aspectOtherBox'), was = !box.hidden;
   box.hidden = !on; if (on && !was && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.v === 'Other') $('aspectOther').focus();
 }});
-state.top = state.top.filter(function(n){ return COACHES.indexOf(n) >= 0; }).slice(0, MAX_TOP);
-buildChips('topGrid', 'top', COACHES, {max:MAX_TOP, onPaint:topPaint, onMax:topMax});
-buildImprove();
+var layoutTop = buildTop(), layoutImprove = buildImprove();
 buildChips('tenure', 'tenure', TENURE, {single:true});
 buildChips('attends', 'attends', ATTENDS);
-['favorite','doesWell','changeOne','equipment','facility','aspectOther','topWhy','scheduleNotes','anything'].forEach(function(k){ bindText(k, k); });
+['favorite','doesWell','changeOne','equipment','facility','aspectOther','scheduleNotes','anything'].forEach(function(k){ bindText(k, k); });
 bindText('fName', 'name'); bindText('fEmail', 'email');
 renderPrograms();
 $('progAdd').addEventListener('click', function(){ pickerOpen = true; renderPrograms(); var c = $('progChips').querySelector('.chip'); if (c) c.focus({preventScroll:true}); });
@@ -986,7 +1024,7 @@ $('testNote').hidden = !TEST; $('previewNote').hidden = !PREVIEW; $('restoreNote
 window.addEventListener('scroll', onScroll, {passive:true});
 window.addEventListener('resize', onScroll);
 window.addEventListener('load', function(){ Array.prototype.forEach.call(document.querySelectorAll('textarea'), grow); spy(); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutImprove(); spy(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutTop(); layoutImprove(); spy(); });
 spy();
 })();
 </script>
