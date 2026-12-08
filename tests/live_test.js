@@ -1,7 +1,8 @@
 // Live check of the member-survey backend. Every row it writes is a TEST row.
-// Usage: node tests/live_test.js <exec url> <key file> submit|read|rows|clear|locked
+// Usage: node tests/live_test.js <exec url> <key file> submit|read|rows|rebuild|clear|locked
 //   submit  posts four TEST responses (one twice) and prints what the sheet now shows
 //   read    prints the Summary and Class Demand tabs
+//   rebuild rebuilds the Summary tab from the backend's current option lists, then prints it
 //   rows    read, plus the first rows of Responses, Coach Feedback and Class Requests
 //   clear   removes every TEST row
 //   locked  checks that nothing answers without the key (needs no key file: pass - for it)
@@ -46,7 +47,7 @@ const A = {
   topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz'], topCoachesWhy: 'They know my name.',
   improve: [{ coach: 'Casey Skram', note: 'Start on time.' }, { coach: 'Dani Sakala', note: '' }],
   programs: [{ program: 'CrossFit', slots: ['Mon 4:30 PM', 'Tue 4:30 PM', 'Sat 5:00 AM', 'Fri 7:00 PM', 'Fri 12:00 PM'] }, { program: 'Gymnastics', slots: [] }, { program: 'Other: Yoga', slots: ['Wed 12:30 PM'] }],
-  scheduleNotes: 'Longer open gym.', tenure: '1 to 2 years', attends: ['CrossFit', 'Open Gym'], anythingElse: 'Thanks!', src: 'livetest', hp: ''
+  scheduleNotes: 'Longer open gym.', tenure: '1-2 years', attends: ['CrossFit', 'Open Gym'], anythingElse: 'Thanks!', src: 'livetest', hp: ''
 };
 const B = { action: 'memberSurvey', v: 1, rid: 'TEST-' + stamp + '-bbbbbbbb', anonymous: true, name: 'Should Not Appear', email: 'hidden@example.com', satisfaction: 3 };
 const C = {
@@ -55,9 +56,9 @@ const C = {
   topCoaches: ['Riley McNamara', 'Kevin Schuetz', 'Maggie Kerrigan', 'Nate Roy'],
   improve: [{ coach: 'Casey Skram', note: 'More cues during lifts.' }],
   programs: [{ program: 'CrossFit', slots: ['Mon 4:30 PM', 'Wed 4:30 PM'] }, { program: "Women's", slots: ['Sat 8:00 AM'] }, { program: 'KodaShred (Functional Bodybuilding)', slots: ['Mon 4:30 PM'] }],
-  tenure: 'More than 3 years', attends: ['CrossFit', "Women's Strength", 'Kratos (Olympic lifting)']
+  tenure: '6-8 years', attends: ['CrossFit', "Women's Strength", 'Kratos (Olympic lifting)']
 };
-const D = { action: 'memberSurvey', v: 1, rid: 'TEST-' + stamp + '-dddddddd', anonymous: false, name: 'Test Member Two', satisfaction: 2, recommend: 8, tenure: 'Less than 6 months' };
+const D = { action: 'memberSurvey', v: 1, rid: 'TEST-' + stamp + '-dddddddd', anonymous: false, name: 'Test Member Two', satisfaction: 2, recommend: 8, topCoachesWhy: 'A why with no coach picked.', tenure: 'Less than 6 months' };
 
 // What the sheet link and counts look like, with the sheet id and link left out of the printout.
 const brief = info => JSON.stringify({ status: info.status, error: info.error || info.message, responses: info.responses, coachRows: info.coachRows, classRows: info.classRows, tabs: (info.tabs || []).map(t => t.name) });
@@ -83,6 +84,7 @@ const brief = info => JSON.stringify({ status: info.status, error: info.error ||
   console.log('info:', brief(info));
   if (info.status !== 'ok') process.exit(1);
   if (mode === 'clear') { console.log('clear:', JSON.stringify(await admin('clearTests'))); console.log('info:', brief(await admin('info'))); return; }
+  if (mode === 'rebuild') { const r = await admin('rebuild'); console.log('rebuild:', JSON.stringify({ status: r.status, error: r.error || r.message, summaryRows: r.summaryRows })); if (r.status !== 'ok') process.exit(1); }
   if (mode === 'submit') {
     for (const [label, body] of [['A signed, full', A], ['A again (same id)', A], ['B anonymous, minimal', B], ['C anonymous, partial', C], ['D signed, minimal', D],
       ['bad (no rating)', { action: 'memberSurvey', rid: 'TEST-' + stamp + '-eeeeeeee' }]]) {

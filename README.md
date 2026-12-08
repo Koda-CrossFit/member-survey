@@ -45,10 +45,10 @@ node tests/backend_test.js <path to koda-coaching/apps-script>
 Offline. Runs the backend against fake Google services and checks that the lists in `index.html` match the backend's.
 
 ```
-node tests/live_test.js <exec url> <key file> submit|read|rows|clear
+node tests/live_test.js <exec url> <key file> submit|read|rows|rebuild|clear
 node tests/live_test.js <exec url> - locked
 ```
-Against the real backend. `submit` writes TEST rows only (example.com addresses), `clear` removes them, `locked` checks that nothing answers without the key.
+Against the real backend. `submit` writes TEST rows only (example.com addresses), `clear` removes them, `rebuild` rebuilds the Summary tab after an option list changes, `locked` checks that nothing answers without the key.
 
 ```
 node tools/build_assets.js

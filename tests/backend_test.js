@@ -98,7 +98,7 @@ const full = {
     { program: 'Gymnastics', slots: [] },
     { program: 'Other: Yoga', slots: ['Wed 12:30 PM'] }
   ],
-  scheduleNotes: 'Longer open gym.', tenure: '1 to 2 years', attends: ['CrossFit', 'Open Gym'], anythingElse: 'Thanks!', src: 'email', hp: ''
+  scheduleNotes: 'Longer open gym.', tenure: '1-2 years', attends: ['CrossFit', 'Open Gym'], anythingElse: 'Thanks!', src: 'email', hp: ''
 };
 const r1 = sandbox.memberSurvey_(full);
 ok(r1.saved === true && r1.row === 2, 'full response saved on row 2');
@@ -145,6 +145,12 @@ const r5 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-44444444-d
 ok(r5.saved === true && r5.filtered === true && resp.getLastRow() === 3 && book.getSheetByName('Filtered').getLastRow() === 1, 'bot-check submissions are kept apart');
 const r6 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'x', satisfaction: 1, name: 'Real Person' });
 ok(r6.saved === true && /^srv-/.test(String(get(4, 'Response ID'))), 'a missing id gets a server-made one');
+// The "why" box under the top coaches is always on the page, so it can arrive with no coach picked.
+const coachRowsBefore = coach.getLastRow();
+const r6b = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-66666666-ffff', satisfaction: 4, topCoachesWhy: 'They all care.', tenure: '6-8 years' });
+ok(r6b.saved === true && get(5, 'What They Like About Them') === 'They all care.' && get(5, 'Top Coaches') === '' && coach.getLastRow() === coachRowsBefore,
+  'a "why" with no coach picked is kept on Responses and adds no coach row');
+ok(get(5, 'Member For') === '6-8 years' && get(2, 'Member For') === '1-2 years', 'membership length stored as picked');
 
 /* ---------- capacity ---------- */
 const many = { action: 'memberSurvey', rid: 'TEST-55555555-eeee', satisfaction: 4, programs: [] };

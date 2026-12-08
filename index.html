@@ -316,7 +316,7 @@
     <a class="step" href="#s2"><b>2</b><span>Facility</span></a>
     <a class="step" href="#s3"><b>3</b><span>Coaching</span></a>
     <a class="step" href="#s4"><b>4</b><span>Classes</span></a>
-    <a class="step" href="#s5"><b>5</b><span>Finish</span></a>
+    <a class="step" href="#s5"><b>5</b><span>About You</span></a>
   </div>
   <div class="bar" id="bar"></div>
 </nav>
@@ -327,7 +327,7 @@
     <div class="note test" id="testNote" hidden>Test mode. This response is marked as a test and can be cleared.</div>
     <div class="note alt" id="previewNote" hidden>Preview. Nothing on this copy is sent.</div>
     <div class="note alt" id="restoreNote" hidden><span>We kept the answers you already gave.</span><button type="button" class="linkbtn" id="startOver">Start over</button></div>
-    <div class="note"><span><b>Only the first question is required.</b> Skip anything you like, write as little or as much as you want, and jump to Finish whenever you're done.</span></div>
+    <div class="note"><span><b>Only the first question is required.</b> Skip anything you like, write as little or as much as you want, and jump to the end whenever you're done.</span></div>
 
     <!-- 01 -->
     <section class="sec" id="s1">
@@ -406,7 +406,7 @@
         <div class="q-body">
           <div class="coach-grid" id="topGrid" role="group" aria-labelledby="l-top"></div>
           <div class="count" id="topCount" aria-live="polite"></div>
-          <div class="reveal field" id="topWhyBox" hidden><label for="topWhy">What do you like about these coaches? <span>(optional)</span></label><textarea id="topWhy" rows="2" maxlength="2000"></textarea></div>
+          <div class="reveal field" id="topWhyBox"><label for="topWhy">Why these coaches? <span>(optional)</span></label><textarea id="topWhy" rows="2" maxlength="2000"></textarea></div>
         </div>
       </div>
 
@@ -444,7 +444,7 @@
 
     <!-- 05 -->
     <section class="sec" id="s5">
-      <div class="sec-head"><span class="sec-n">05</span><div><h2>Finish</h2><p>A little about you, then send it.</p></div></div>
+      <div class="sec-head"><span class="sec-n">05</span><div><h2>About You</h2><p>The last few questions, then send it.</p></div></div>
 
       <div class="q">
         <div class="q-label" id="l-ten">How long have you been a member?</div>
@@ -546,7 +546,7 @@ var PROGRAMS = [
   {v:'Competitor Class'},
   {v:'Other', sub:'Tell us what'}
 ];
-var TENURE = ['Less than 6 months','6 to 12 months','1 to 2 years','2 to 3 years','More than 3 years'];
+var TENURE = ['Less than 6 months','6-12 months','1-2 years','3-5 years','6-8 years'];
 var ATTENDS = ['CrossFit','Hyrox',"Women's Strength",'KodaFit','Kratos (Olympic lifting)','Competitor','Kids / Teens (my kids)','Open Gym'];
 var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var DAY_FULL = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
@@ -605,6 +605,7 @@ try {
       if (!(typeof base.nps === 'number' && base.nps >= 0 && base.nps <= 10)) base.nps = null;
       if (!base.areas || Array.isArray(base.areas)) base.areas = {};
       if (!base.improve || Array.isArray(base.improve)) base.improve = {};
+      if (TENURE.indexOf(base.tenure) < 0) base.tenure = '';
       state = base; restored = hasAnswers(state);
     }
   }
@@ -691,8 +692,6 @@ function topPaint(){
   var n = state.top.length, c = $('topCount');
   c.textContent = n === 0 ? '' : n < 3 ? n + ' picked. Add ' + (3 - n) + ' more if you can.' :
     n < MAX_TOP ? n + ' picked. Room for ' + (MAX_TOP - n) + ' more.' : MAX_TOP + ' picked. Tap one to swap it out.';
-  $('topWhyBox').hidden = n === 0;
-  if (n) grow($('topWhy'));
 }
 function topMax(){ var c = $('topCount'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
 
@@ -895,7 +894,7 @@ function payload(anon){
     favorite: state.favorite.trim(), doesWell: state.doesWell.trim(), changeOne: state.changeOne.trim(),
     equipment: state.equipment.trim(), facility: state.facility.trim(),
     aspects: inOrder(state.aspects, ASPECTS).map(function(a){ return a === 'Other' && other ? 'Other: ' + other : a; }),
-    topCoaches: inOrder(state.top, COACHES), topCoachesWhy: state.top.length ? state.topWhy.trim() : '',
+    topCoaches: inOrder(state.top, COACHES), topCoachesWhy: state.topWhy.trim(),
     improve: COACHES.filter(function(n){ return has(state.improve, n); }).map(function(n){ return {coach:n, note:String(state.improve[n] || '').trim()}; }),
     programs: state.programs.map(function(p){ return {program: p.p === 'Other' ? 'Other: ' + ((p.other || '').trim() || 'not named') : p.p, slots: sortSlots(p.slots)}; }),
     scheduleNotes: state.scheduleNotes.trim(), tenure: state.tenure, attends: inOrder(state.attends, ATTENDS),
