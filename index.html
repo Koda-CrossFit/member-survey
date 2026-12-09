@@ -218,7 +218,6 @@
   .err{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--danger-bg);color:#7A271A;font-size:14.5px;font-weight:600;
     box-shadow:inset 0 0 0 1px #F3C1BC}
   .err.show{display:block}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
   /* thank you */
   .done{padding:56px 0 64px;scroll-margin-top:20px}
@@ -469,7 +468,6 @@
             <div class="field"><label for="fName">Name</label><input class="in" id="fName" type="text" autocomplete="name" maxlength="120"></div>
             <div class="field"><label for="fEmail">Email <span>(optional)</span></label><input class="in" id="fEmail" type="email" autocomplete="email" inputmode="email" maxlength="160"></div>
           </div>
-          <input class="hp" id="hp" type="text" name="kms_leave_blank" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="submit-row">
             <button type="button" class="btn btn-navy" id="btnSubmit">Submit my survey</button>
             <button type="button" class="btn btn-outline" id="btnAnon">Submit anonymously</button>
@@ -517,9 +515,9 @@ if (LOCAL && QS.get('api')) API = QS.get('api');
 var STORE = 'koda-member-survey-2026';
 
 /* ---------- the questions' options (edit here) ---------- */
-// Coaches as listed on kodacrossfitironview.com/Staff, A to Z.
+// Coaches as listed on kodacrossfitironview.com/Staff, plus Justin Bergh (not on that page; added 2026-12-09). A to Z.
 var COACHES = ['Andy Angstrom','Casey Skram','Catherine Lasak','Dani Sakala','Elissa Morello','Emily Boyich','Emily Coyle',
-  'Greg Strootman','Isabelle Sneller','Jamie Primakow','Jessica Snapp','Kaylie Bradley','Kevin Schuetz','Kristin Carpenter',
+  'Greg Strootman','Isabelle Sneller','Jamie Primakow','Jessica Snapp','Justin Bergh','Kaylie Bradley','Kevin Schuetz','Kristin Carpenter',
   'Kylie Eynon','Maggie Kerrigan','Nate Roy','Riley McNamara','Roxanne Lear','Sarah Coleman','Scott Sneller','Tracey Moore',
   'Tyler Adams','William Bradley'];
 var MAX_TOP = 5;
@@ -543,6 +541,7 @@ var PROGRAMS = [
   {v:'Gymnastics'},
   {v:'Longevity (older athletes)', label:'Longevity', sub:'Older athletes'},
   {v:'Competitor Class'},
+  {v:'Mat Pilates'},
   {v:'Other', sub:'Tell us what'}
 ];
 var TENURE = ['Less than 6 months','6-12 months','1-2 years','3-5 years','6-8 years'];
@@ -938,7 +937,7 @@ function payload(anon){
     improve: COACHES.filter(function(n){ return has(state.improve, n); }).map(function(n){ return {coach:n, note:String(state.improve[n] || '').trim()}; }),
     programs: state.programs.map(function(p){ return {program: p.p === 'Other' ? 'Other: ' + ((p.other || '').trim() || 'not named') : p.p, slots: sortSlots(p.slots)}; }),
     scheduleNotes: state.scheduleNotes.trim(), tenure: state.tenure, attends: inOrder(state.attends, ATTENDS),
-    anythingElse: state.anything.trim(), src: String(QS.get('src') || '').slice(0, 40), hp: $('hp').value
+    anythingElse: state.anything.trim(), src: String(QS.get('src') || '').slice(0, 40)
   };
 }
 function setBusy(busy, anon){

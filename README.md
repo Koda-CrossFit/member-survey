@@ -45,10 +45,12 @@ node tests/backend_test.js <path to koda-coaching/apps-script>
 Offline. Runs the backend against fake Google services and checks that the lists in `index.html` match the backend's.
 
 ```
-node tests/live_test.js <exec url> <key file> submit|read|rows|rebuild|clear
+node tests/live_test.js <exec url> <key file> submit|read|rows|rebuild|rescue|clear
 node tests/live_test.js <exec url> - locked
 ```
-Against the real backend. `submit` writes TEST rows only (example.com addresses), `clear` removes them, `rebuild` rebuilds the Summary tab after an option list changes, `locked` checks that nothing answers without the key.
+Against the real backend. `submit` writes TEST rows only (example.com addresses), `clear` removes them, `rebuild` rebuilds the Summary tab after an option list changes, `locked` checks that nothing answers without the key. Once real answers are in the sheet, `read`, `rows` and `rebuild` print them, and `submit` and `clear` add and remove rows next to them, so prefer `locked` and the offline test.
+
+`rescue` is a one-time repair. The page used to have a hidden bot-check field, and a response that arrived with it filled was set aside on a "Filtered" tab. A member's browser auto-filled it on 2026-12-09, so the field was removed and the backend ignores it. `rescue` moves anything on that tab into the results with its original time; running it again changes nothing.
 
 ```
 node tools/build_assets.js

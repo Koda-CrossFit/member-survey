@@ -1,5 +1,6 @@
 // Live check of the member-survey backend. Every row it writes is a TEST row.
-// Usage: node tests/live_test.js <exec url> <key file> submit|read|rows|rebuild|clear|locked
+// Usage: node tests/live_test.js <exec url> <key file> submit|read|rows|rebuild|rescue|clear|locked
+//   rescue  moves anything the old bot-check set aside (the Filtered tab) into the results
 //   submit  posts four TEST responses (one twice) and prints what the sheet now shows
 //   read    prints the Summary and Class Demand tabs
 //   rebuild rebuilds the Summary tab from the backend's current option lists, then prints it
@@ -72,7 +73,7 @@ const brief = info => JSON.stringify({ status: info.status, error: info.error ||
       const t = await get(qs); const l = leak(t); if (l) bad++;
       console.log((l ? 'LEAK  ' : 'ok    ') + 'GET ?' + qs + ' -> ' + t.replace(/\s+/g, ' ').slice(0, 60));
     }
-    for (const op of ['info', 'values', 'rebuild', 'clearTests']) {
+    for (const op of ['info', 'values', 'rebuild', 'clearTests', 'rescue']) {
       for (const [label, key] of [['no key', undefined], ['wrong key', 'wrong-key-wrong-key-wrong-key-wrong-key']]) {
         const j = await post({ action: 'memberSurveyAdmin', op, key, sheet: 'Responses' }); const l = j.status !== 'error' || leak(JSON.stringify(j)); if (l) bad++;
         console.log((l ? 'LEAK  ' : 'ok    ') + 'POST admin ' + op + ' (' + label + ') -> ' + JSON.stringify(j).slice(0, 60));
@@ -85,6 +86,7 @@ const brief = info => JSON.stringify({ status: info.status, error: info.error ||
   console.log('info:', brief(info));
   if (info.status !== 'ok') process.exit(1);
   if (mode === 'clear') { console.log('clear:', JSON.stringify(await admin('clearTests'))); console.log('info:', brief(await admin('info'))); return; }
+  if (mode === 'rescue') { console.log('rescue:', JSON.stringify(await admin('rescue'))); console.log('info:', brief(await admin('info'))); return; }
   if (mode === 'rebuild') { const r = await admin('rebuild'); console.log('rebuild:', JSON.stringify({ status: r.status, error: r.error || r.message, summaryRows: r.summaryRows })); if (r.status !== 'ok') process.exit(1); }
   if (mode === 'submit') {
     for (const [label, body] of [['A signed, full', A], ['A again (same id)', A], ['B anonymous, minimal', B], ['C anonymous, partial', C], ['D signed, minimal', D],

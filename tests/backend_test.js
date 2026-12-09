@@ -141,25 +141,27 @@ ok(get(3, 'Facility Improvements') === '', 'a skipped facility answer stays blan
 
 const r4 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-33333333-cccc', satisfaction: 7 });
 ok(r4.saved === false && r4.status === 'error' && resp.getLastRow() === 3, 'missing or bad satisfaction is refused');
-const r5 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-44444444-dddd', satisfaction: 4, hp: 'http://spam' });
-ok(r5.saved === true && r5.filtered === true && resp.getLastRow() === 3 && book.getSheetByName('Filtered').getLastRow() === 1, 'bot-check submissions are kept apart');
+// The old page had a hidden bot-check field. A member's browser auto-filled it on 2026-12-09 and the
+// response was set aside, so a filled field no longer matters.
+const r5 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-44444444-dddd', satisfaction: 4, hp: 'member@example.com' });
+ok(r5.saved === true && !r5.filtered && r5.row === 4 && !book.getSheetByName('Filtered'), 'a filled hidden field (browser auto-fill on the old page) no longer sets the response aside');
 const r6 = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'x', satisfaction: 1, name: 'Real Person' });
-ok(r6.saved === true && /^srv-/.test(String(get(4, 'Response ID'))), 'a missing id gets a server-made one');
+ok(r6.saved === true && /^srv-/.test(String(get(5, 'Response ID'))), 'a missing id gets a server-made one');
 // Each top coach has its own "why" box since 2026-12-08 (topCoachNotes).
 const coachRowsNotes = coach.getLastRow();
 const r6c = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-6c6c6c6c-why1', satisfaction: 5,
   topCoaches: ['Riley McNamara', 'Greg Strootman', 'Kevin Schuetz'],
   topCoachNotes: [{ coach: 'Kevin Schuetz', note: '=cmd' }, { coach: 'Riley McNamara', note: 'Knows my name.' }, { coach: 'Riley McNamara', note: 'dupe' }, { coach: 'Not Picked', note: 'x' }, null] });
-ok(r6c.saved === true && get(5, 'What They Like About Them') === 'Riley McNamara: Knows my name.\n\nKevin Schuetz: =cmd',
-  'each top coach\'s "why" is listed under their name: ' + JSON.stringify(get(5, 'What They Like About Them')));
+ok(r6c.saved === true && get(6, 'What They Like About Them') === 'Riley McNamara: Knows my name.\n\nKevin Schuetz: =cmd',
+  'each top coach\'s "why" is listed under their name: ' + JSON.stringify(get(6, 'What They Like About Them')));
 ok(coach.getLastRow() === coachRowsNotes + 3 && coach.cell(coachRowsNotes + 1, 4) === 'Knows my name.' && coach.cell(coachRowsNotes + 2, 4) === '' && coach.cell(coachRowsNotes + 3, 4) === "'=cmd",
   'each top coach row carries that coach\'s own comment, and a coach who was not picked gets no row');
 // The page before that had one box for all the picks, and it could arrive with no coach picked.
 const coachRowsBefore = coach.getLastRow();
 const r6b = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-6b6b6b6b-why0', satisfaction: 4, topCoachesWhy: 'They all care.', tenure: '6-8 years' });
-ok(r6b.saved === true && get(6, 'What They Like About Them') === 'They all care.' && get(6, 'Top Coaches') === '' && coach.getLastRow() === coachRowsBefore,
+ok(r6b.saved === true && get(7, 'What They Like About Them') === 'They all care.' && get(7, 'Top Coaches') === '' && coach.getLastRow() === coachRowsBefore,
   'a "why" with no coach picked is kept on Responses and adds no coach row');
-ok(get(6, 'Member For') === '6-8 years' && get(2, 'Member For') === '1-2 years', 'membership length stored as picked');
+ok(get(7, 'Member For') === '6-8 years' && get(2, 'Member For') === '1-2 years', 'membership length stored as picked');
 
 /* ---------- capacity ---------- */
 const many = { action: 'memberSurvey', rid: 'TEST-55555555-eeee', satisfaction: 4, programs: [] };
@@ -180,9 +182,9 @@ sandbox.__h = require('crypto').createHash('sha256').update(TEST_KEY).digest('he
 run('MSURVEY_KEY_SHA256 = __h');
 const admin = (op, key, extra) => sandbox.memberSurveyAdmin_(Object.assign({ action: 'memberSurveyAdmin', op, key }, extra));
 const rowsBefore = resp.getLastRow();
-['info', 'values', 'rebuild', 'clearTests'].forEach(op => {
+['info', 'values', 'rebuild', 'clearTests', 'rescue'].forEach(op => {
   const noKey = admin(op, undefined, { sheet: 'Responses' }), badKey = admin(op, TEST_KEY + '!', { sheet: 'Responses' }), short = admin(op, 'abc', { sheet: 'Responses' });
-  ok([noKey, badKey, short].every(r => r.status === 'error' && !r.id && !r.url && !r.values && !r.cleared), op + ' is refused without the right key');
+  ok([noKey, badKey, short].every(r => r.status === 'error' && !r.id && !r.url && !r.values && !r.cleared && r.moved === undefined), op + ' is refused without the right key');
 });
 ok(resp.getLastRow() === rowsBefore, 'refused calls changed nothing');
 ok(sandbox.memberSurveyAdmin_(null).status === 'error' && admin('nope', TEST_KEY).status === 'error', 'empty call and unknown op are refused');
@@ -196,6 +198,27 @@ const pub = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-66666666-
 ok(!('id' in pub) && !('url' in pub), 'a public submission never gets the sheet id or link back');
 const legacy = sandbox.memberSurvey_({ action: 'memberSurvey', rid: 'TEST-77777777-gggg', satisfaction: 4, facility: ['Heating & cooling', 'Parking'], facilityNotes: 'Fans by the rig.' });
 ok(legacy.saved === true && get(legacy.row, 'Facility Improvements') === 'Heating & cooling\nParking\nFans by the rig.', 'an old copy of the page (facility picks + notes) is still kept as text');
+
+/* ---------- rescue: what the old bot-check set aside goes back into the results ---------- */
+console.log('Rescue');
+const filt = book.insertSheet('Filtered', book.sheets.length);
+const sentAt = new Date(2026, 11, 9, 11, 13, 10);
+filt.appendRow([sentAt, 'TEST-88888888-resc', JSON.stringify({ action: 'memberSurvey', v: 1, rid: 'TEST-88888888-resc', anonymous: false, name: 'Test Rescued', email: 'rescued@example.com',
+  satisfaction: 5, recommend: 10, topCoaches: ['Riley McNamara', 'Nate Roy'], topCoachNotes: [{ coach: 'Nate Roy', note: 'Great energy.' }], tenure: '6-8 years', hp: 'rescued@example.com' })]);
+filt.appendRow([new Date(2026, 11, 9, 12, 0, 0), 'junk', 'not a response']);
+filt.appendRow([new Date(2026, 11, 9, 12, 5, 0), 'TEST-77777777-gggg', JSON.stringify({ action: 'memberSurvey', rid: 'TEST-77777777-gggg', satisfaction: 4, hp: 'x' })]);
+const rowsPre = resp.getLastRow(), coachPre = coach.getLastRow();
+const resc = admin('rescue', TEST_KEY);
+ok(resc.status === 'ok' && resc.moved === 1 && resc.skipped === 1 && resc.already === 1 && !resc.url && !resc.id,
+  'rescue moves the set-aside response, skips what is not a response, and does not double a response already stored: ' + JSON.stringify(resc));
+const rr = resp.getLastRow();
+ok(rr === rowsPre + 1 && get(rr, 'Response ID') === 'TEST-88888888-resc' && get(rr, 'Name') === 'Test Rescued' && get(rr, 'Sent As') === 'Signed' && get(rr, 'Overall Satisfaction (1-5)') === 5,
+  'the rescued response is a normal row in Responses');
+ok(get(rr, 'Timestamp').getTime() === sentAt.getTime() && coach.cell(coachPre + 1, 1).getTime() === sentAt.getTime(), 'it keeps the time it was first sent');
+ok(coach.getLastRow() === coachPre + 2 && coach.cell(coachPre + 2, 2) === 'Nate Roy' && coach.cell(coachPre + 2, 4) === 'Great energy.', 'its coach rows are added');
+ok(filt.getLastRow() === 3 && filt.cell(1, 4) === 'Moved to Responses, row ' + rr && !filt.cell(2, 4) && /^Already in Responses, row \d+$/.test(filt.cell(3, 4)), 'Filtered rows are kept and marked, nothing is deleted');
+const resc2 = admin('rescue', TEST_KEY);
+ok(resc2.moved === 0 && resc2.already === 2 && resc2.skipped === 1 && resp.getLastRow() === rr && coach.getLastRow() === coachPre + 2, 'running rescue again changes nothing');
 
 /* ---------- clear tests ---------- */
 const cleared = admin('clearTests', TEST_KEY);
@@ -261,7 +284,7 @@ ok(same(siteList('TENURE'), run('MSURVEY_TENURE')), 'membership length options')
 ok(same(siteList('ATTENDS'), run('MSURVEY_ATTENDS')), 'classes taken options');
 ok(same(siteList('AREAS').map(a => a.k), run('MSURVEY_AREAS').map(a => a[0])), 'area rating keys');
 const coaches = siteList('COACHES');
-ok(coaches.length === 24 && new Set(coaches).size === 24 && same(coaches, coaches.slice().sort()), coaches.length + ' coaches, no repeats, A to Z');
+ok(coaches.length === 25 && new Set(coaches).size === 25 && coaches.includes('Justin Bergh') && same(coaches, coaches.slice().sort()), coaches.length + ' coaches, no repeats, A to Z');
 
 console.log(failed ? '\n' + failed + ' check(s) FAILED' : '\nAll checks passed');
 process.exit(failed ? 1 : 0);
