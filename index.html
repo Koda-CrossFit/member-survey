@@ -526,6 +526,10 @@ var COACHES = ['Andy Angstrom','Casey Skram','Catherine Lasak','Dani Sakala','El
   'Greg Strootman','Isabelle Sneller','Jamie Primakow','Jessica Snapp','Justin Bergh','Kaylie Bradley','Kevin Schuetz','Kristin Carpenter',
   'Kylie Eynon','Maggie Kerrigan','Nate Roy','Riley McNamara','Roxanne Lear','Sarah Coleman','Scott Sneller','Tracey Moore',
   'Tyler Adams','William Bradley'];
+// A coach shown under a different name than the one answers are stored under. Casey was "Casey Skram"
+// on this survey until 2026-12-11 and is "Casey Oursland" on the Staff page, so the page shows Oursland
+// and answers are still stored under Skram, which keeps the earlier and later answers in one count.
+var SHOWN_AS = {'Casey Skram':'Casey Oursland'};
 var MAX_TOP = 5;
 var AREAS = [
   {k:'programming', label:'Programming', sub:'The workouts'},
@@ -575,6 +579,7 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function first(name){ return String(name).split(' ')[0]; }
+function shown(name){ return has(SHOWN_AS, name) ? SHOWN_AS[name] : name; }
 // First name for a box label, with the last initial when two coaches share it ("Emily B.").
 function shortName(name){
   var parts = String(name).split(' '), f = parts[0];
@@ -741,7 +746,7 @@ function coachGrid(gridId, o){
   }
   COACHES.forEach(function(name){
     var b = el('button', 'chip'); b.type = 'button'; b.dataset.v = name;
-    b.appendChild(el('span', 'tick')); b.appendChild(el('span', 'chip-t', name));
+    b.appendChild(el('span', 'tick')); b.appendChild(el('span', 'chip-t', shown(name)));
     b.addEventListener('click', function(){ if (o.toggle(name) === false) return; layout(); changed(); });
     grid.appendChild(b);
   });

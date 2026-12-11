@@ -285,6 +285,11 @@ ok(same(siteList('ATTENDS'), run('MSURVEY_ATTENDS')), 'classes taken options');
 ok(same(siteList('AREAS').map(a => a.k), run('MSURVEY_AREAS').map(a => a[0])), 'area rating keys');
 const coaches = siteList('COACHES');
 ok(coaches.length === 25 && new Set(coaches).size === 25 && coaches.includes('Justin Bergh') && same(coaches, coaches.slice().sort()), coaches.length + ' coaches, no repeats, A to Z');
+// A coach can be shown under another name (Casey Oursland) while answers stay under the stored one.
+const shownAs = (() => { const m = /var SHOWN_AS = (\{[^}]*\});/.exec(site); if (!m) throw new Error('index.html: no SHOWN_AS'); return vm.runInNewContext('(' + m[1] + ')'); })();
+const shownList = coaches.map(c => shownAs[c] || c);
+ok(Object.keys(shownAs).every(k => coaches.includes(k)) && coaches.includes('Casey Skram') && shownAs['Casey Skram'] === 'Casey Oursland', 'Casey is stored as Casey Skram and shown as Casey Oursland');
+ok(new Set(shownList).size === 25 && same(shownList, shownList.slice().sort()), 'the names as shown have no repeats and are still A to Z');
 
 console.log(failed ? '\n' + failed + ' check(s) FAILED' : '\nAll checks passed');
 process.exit(failed ? 1 : 0);
