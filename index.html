@@ -105,6 +105,10 @@
   .q.bad .q-err{display:block}
   .q-hint{font-size:14px;color:var(--muted);margin-top:4px}
   .q-label + .q-body,.q-hint + .q-body{margin-top:14px}
+  /* The Staff page link under the coach questions; the padding makes it an easy tap. */
+  .q-hint a{display:inline-block;padding:6px 0;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .q-hint.faces{margin-top:0}
+  .q-hint.faces + .q-body{margin-top:8px}
   .req{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     color:var(--gold-ink);background:#F6F0DF;border-radius:4px;padding:2px 7px}
   .q.bad .q-label{color:var(--danger)}
@@ -402,6 +406,7 @@
       <div class="q">
         <div class="q-label" id="l-top">Who are the top 3-5 coaches at the gym?</div>
         <div class="q-hint">Tap up to 5 names. A box opens under each one if you want to say why.</div>
+        <div class="q-hint faces">Match a name with a face on our <a href="https://www.kodacrossfitironview.com/Staff" target="_blank" rel="noopener" aria-label="Staff page (opens in a new tab)">Staff page</a>.</div>
         <div class="q-body">
           <div class="coach-grid" id="topGrid" role="group" aria-labelledby="l-top"></div>
           <div class="count" id="topCount" aria-live="polite"></div>
@@ -411,6 +416,7 @@
       <div class="q">
         <div class="q-label" id="l-imp">Which coaches need the most improvement?</div>
         <div class="q-hint">Tap a name and a box opens for specific feedback. Honest and constructive is the goal.</div>
+        <div class="q-hint faces">Match a name with a face on our <a href="https://www.kodacrossfitironview.com/Staff" target="_blank" rel="noopener" aria-label="Staff page (opens in a new tab)">Staff page</a>.</div>
         <div class="q-body">
           <div class="coach-grid" id="improveGrid" role="group" aria-labelledby="l-imp"></div>
         </div>
